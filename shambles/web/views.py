@@ -1,7 +1,34 @@
 from django.shortcuts import render
+import cv2
+from .models import Video
+from .forms import VideoForm, UploadFileForm
+import numpy as np
 
 # Create your views here.
 
 def index(request):
-    context = {}
+    print('test')
+    if request.method == 'POST':
+        form = UploadFileForm(request.POST, request.FILES)
+        if form.is_valid():
+            print("form is valid")
+            print(request.FILES['file'])
+            capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
+            print(capture)
+            count = 0
+            success = 1
+            while success:
+                success, img = capture.read()
+                print("img")
+                print(img)
+                # cv2.imwrite("frame%d.jpg" % count, img)
+                # count += 1
+        print('submit form')
+
+
+    else:
+        form = UploadFileForm()
+    context = {
+        'form': form
+    }
     return render(request, 'web/index.html', context)

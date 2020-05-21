@@ -5,13 +5,13 @@ body{
     position: absolute;
     top: 50%;
     left: 50%;
-    margin-top: -100px;
+    margin-top: -160px;
     margin-left: -250px;
     width: 500px;
-    height: 200px;
   }
-  .form {
+  form {
     border: 4px dashed #fff;
+    height: 200px;
   }
   form p{
     width: 100%;
@@ -31,6 +31,20 @@ body{
     opacity: 0;
   }
   form button{
+    margin: 0;
+    color: #fff;
+    background: #16a085;
+    border: none;
+    width: 508px;
+    height: 35px;
+    margin-top: -20px;
+    margin-left: -4px;
+    border-radius: 4px;
+    border-bottom: 4px solid #117A60;
+    transition: all .2s ease;
+    outline: none;
+  }
+  .submit_input{
     margin: 0;
     color: #fff;
     background: #16a085;
