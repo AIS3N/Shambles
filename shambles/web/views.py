@@ -3,6 +3,10 @@ import cv2
 from .models import Video
 from .forms import VideoForm, UploadFileForm
 import numpy as np
+import pyaudio
+import wave
+import sys
+
 
 # Create your views here.
 
@@ -11,6 +15,7 @@ def index(request):
     if request.method == 'POST':
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
+            frames = []
             print("form is valid")
             print(request.FILES['file'])
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
@@ -21,8 +26,18 @@ def index(request):
                 success, img = capture.read()
                 print("img")
                 print(img)
+                frames.append(img)
                 # cv2.imwrite("frame%d.jpg" % count, img)
                 # count += 1
+                if img is not None:
+                    height, width, layers = img.shape
+                    size = (width,height)
+            
+            print(size)
+            out = cv2.VideoWriter('test.avi', 0, 30, size)
+            for i in range(len(frames)):
+                out.write(frames[i])
+            out.release()
         print('submit form')
 
 
