@@ -194,4 +194,27 @@ html, body, .page {
   .form-check-input {
     opacity: 1;
   }
+
+  label:before {
+    content: url("https://cdn1.iconfinder.com/data/icons/windows8_icons_iconpharm/26/unchecked_checkbox.png");
+    position: absolute;
+    z-index: 100;
+  }
+  :checked+label:before {
+    content: url("https://cdn1.iconfinder.com/data/icons/windows8_icons_iconpharm/26/checked_checkbox.png");
+  }
+  input[type=checkbox] {
+    display: none;
+  }
+  /*pure cosmetics:*/
+  img {
+    width: 150px;
+    height: 150px;
+  }
+  label {
+    margin: 10px;
+  }
   
+  .selected_img {
+    border: solid 6px #007b31
+  }

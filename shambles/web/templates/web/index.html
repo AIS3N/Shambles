@@ -58,20 +58,29 @@
                   <div class="modal fade" id="imagesFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                     <div class="modal-dialog" role="document">
                       <div class="modal-content">
+
+                        <div class="modal-header">
+                          <h5 style="color: black;"class="modal-title">Sélectionnez les images qui contiennent du sang</h5>
+                          <button style="width: unset; height: unset;" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span style="margin-top: unset;"aria-hidden="true">&times;</span>
+                          </button>
+                        </div>
+
                         <div class="modal-body">
-                          <input type="checkbox" id="defaultCheck1">
+                          <input value="blood" name="images_form" type="checkbox" id="defaultCheck1">
                           <label for='defaultCheck1'>
-                            <img width=300 src="https://www.telegraph.co.uk/content/dam/news/2016/09/08/107667228_beech-tree-NEWS_trans_NvBQzQNjv4BqplGOf-dgG3z4gg9owgQTXEmhb5tXCQRHAvHRWfzHzHk.jpg">
+                            <img class="img_form" width=300 src="https://www.telegraph.co.uk/content/dam/news/2016/09/08/107667228_beech-tree-NEWS_trans_NvBQzQNjv4BqplGOf-dgG3z4gg9owgQTXEmhb5tXCQRHAvHRWfzHzHk.jpg">
                           </label>
 
-                          <input type="checkbox" id="defaultCheck2">
+                          <input value="blood" name="images_form" type="checkbox" id="defaultCheck2">
                           <label for='defaultCheck2'>
-                            <img width=300 src="https://vignette.wikia.nocookie.net/vikingstv/images/e/eb/Vikings-.jpg/revision/latest?cb=20180102014001">
+                            <img class="img_form" width=300 src="https://vignette.wikia.nocookie.net/vikingstv/images/e/eb/Vikings-.jpg/revision/latest?cb=20180102014001">
                           </label>
                         </div>
                         <div class="modal-footer">
                           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                          <button type="button" class="btn btn-primary">Submit</button>
+                          <!-- <button type="button" class="btn btn-primary">Submit</button> -->
+                          <input style="opacity: 1; position: relative;"class="btn btn-success" type="submit" value="Submit">
                         </div>
                       </div>
                     </div>
@@ -143,6 +152,10 @@
     $(document).ready(function(){
       $('form input').change(function () {
         $('form p').text(this.files.length + " file(s) selected");
+      });
+
+      $(".img_form").on("click", function() {
+        $(this).toggleClass("selected_img")
       });
     });
   </script>

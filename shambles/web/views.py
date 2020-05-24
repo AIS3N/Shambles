@@ -13,6 +13,10 @@ import sys
 def index(request):
     print('test')
     if request.method == 'POST':
+        print("a")
+        print(request.POST.getlist('images_form'))
+        print("b")
+        exit
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
             frames = []
@@ -24,8 +28,8 @@ def index(request):
             success = 1
             while success:
                 success, img = capture.read()
-                print("img")
-                print(img)
+                # print("img")
+                # print(img)
                 frames.append(img)
                 # cv2.imwrite("frame%d.jpg" % count, img)
                 # count += 1
