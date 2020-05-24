@@ -191,4 +191,7 @@ html, body, .page {
     transition-delay: 1s;
   }
   
+  .form-check-input {
+    opacity: 1;
+  }
   

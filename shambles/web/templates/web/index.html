@@ -1,5 +1,10 @@
 
+
+{% extends 'base.html' %}
 {% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel="stylesheet" type="text/css" href="{% static '/css/style.css' %}">
 <link rel="stylesheet" type="text/css" href="{% static '/css/dragdrop.css' %}">
@@ -23,8 +28,57 @@
                   {% csrf_token %}
                   {{ form }}
                   <p style="font-size: 25px;">Drag your files here or click in this area.</p>
-                  <input class="submit_input" type="submit" value="Submit">
+                  <!-- <input class="submit_input" type="submit" value="Submit"> -->
+                  <!-- Button trigger modal -->
+                  <button class="submit_input" style="position: absolute; z-index: 5;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
+                      Submit
+                  </button>
+
+                  <!-- Modal -->
+                  <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                        <div class="modal-body">
+                          <select class="form-control" id="exampleFormControlSelect1">
+                            <option>Sang</option>
+                            <option>-----</option>
+                          </select>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                          <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#imagesFormModal">
+                            Submit
+                        </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Modal -->
+                  <div class="modal fade" id="imagesFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                        <div class="modal-body">
+                          <input type="checkbox" id="defaultCheck1">
+                          <label for='defaultCheck1'>
+                            <img width=300 src="https://www.telegraph.co.uk/content/dam/news/2016/09/08/107667228_beech-tree-NEWS_trans_NvBQzQNjv4BqplGOf-dgG3z4gg9owgQTXEmhb5tXCQRHAvHRWfzHzHk.jpg">
+                          </label>
+
+                          <input type="checkbox" id="defaultCheck2">
+                          <label for='defaultCheck2'>
+                            <img width=300 src="https://vignette.wikia.nocookie.net/vikingstv/images/e/eb/Vikings-.jpg/revision/latest?cb=20180102014001">
+                          </label>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                          <button type="button" class="btn btn-primary">Submit</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                 </form>
+                
                 <!-- <form action="" method="POST" enctype="multipart/form-data">
                   {% csrf_token %}
                   <input name="file" type="file">
@@ -63,11 +117,34 @@
     </div>
   </div>
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script>
+  <div class="modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Modal title</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Modal body text goes here.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary">Save changes</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>  <script>
     $(document).ready(function(){
       $('form input').change(function () {
         $('form p').text(this.files.length + " file(s) selected");
       });
     });
   </script>
+
+  {% endblock %}
