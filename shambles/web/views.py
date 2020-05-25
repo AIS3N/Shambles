@@ -6,12 +6,16 @@ import numpy as np
 import pyaudio
 import wave
 import sys
-
+import os
+import random
 
 # Create your views here.
 
 def index(request):
     print('test')
+    images = os.listdir("./web/static/images")
+    sample = random.sample(images, k=4)
+    print(sample)
     if request.method == 'POST':
         print("a")
         print(request.POST.getlist('images_form'))
@@ -48,6 +52,8 @@ def index(request):
     else:
         form = UploadFileForm()
     context = {
-        'form': form
+        'form': form,
+        'images': images,
+        'sample': sample
     }
     return render(request, 'web/index.html', context)

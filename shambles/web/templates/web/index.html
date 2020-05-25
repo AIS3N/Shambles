@@ -67,15 +67,13 @@
                         </div>
 
                         <div class="modal-body">
-                          <input value="blood" name="images_form" type="checkbox" id="defaultCheck1">
-                          <label for='defaultCheck1'>
-                            <img class="img_form" width=300 src="https://www.telegraph.co.uk/content/dam/news/2016/09/08/107667228_beech-tree-NEWS_trans_NvBQzQNjv4BqplGOf-dgG3z4gg9owgQTXEmhb5tXCQRHAvHRWfzHzHk.jpg">
-                          </label>
-
-                          <input value="blood" name="images_form" type="checkbox" id="defaultCheck2">
-                          <label for='defaultCheck2'>
-                            <img class="img_form" width=300 src="https://vignette.wikia.nocookie.net/vikingstv/images/e/eb/Vikings-.jpg/revision/latest?cb=20180102014001">
-                          </label>
+                          {% for img in sample %}
+                            <input value="blood" name="images_form" type="checkbox" id="id{{img}}">
+                            <label for='id{{img}}'>
+                              {% static "images/" as baseUrl %}
+                              <img class="img_form" width=400 src="{{ baseUrl }}/{{ img }}">
+                            </label>
+                          {% endfor %}
                         </div>
                         <div class="modal-footer">
                           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
