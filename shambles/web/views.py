@@ -32,8 +32,8 @@ def index(request):
             success = 1
             while success:
                 success, img = capture.read()
-                # print("img")
-                # print(img)
+                print("img")
+                print(img)
                 frames.append(img)
                 # cv2.imwrite("frame%d.jpg" % count, img)
                 # count += 1
@@ -42,7 +42,7 @@ def index(request):
                     size = (width,height)
             
             print(size)
-            out = cv2.VideoWriter('test.avi', 0, 30, size)
+            out = cv2.VideoWriter('./media/test.avi', 0, 30, size)
             for i in range(len(frames)):
                 out.write(frames[i])
             out.release()

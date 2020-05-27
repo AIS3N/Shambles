@@ -67,13 +67,17 @@
                         </div>
 
                         <div class="modal-body">
-                          {% for img in sample %}
-                            <input value="blood" name="images_form" type="checkbox" id="id{{img}}">
-                            <label for='id{{img}}'>
-                              {% static "images/" as baseUrl %}
-                              <img class="img_form" width=400 src="{{ baseUrl }}/{{ img }}">
-                            </label>
+                          <div class="row">
+                            {% for img in sample %}
+                            <div class="col-6">
+                              <input value="blood" name="images_form" type="checkbox" id="id{{img}}">
+                              <label for='id{{img}}'>
+                                {% static "images/" as baseUrl %}
+                                <img class="img_form" width=400 src="{{ baseUrl }}/{{ img }}">
+                              </label>
+                            </div>
                           {% endfor %}
+                          </div>
                         </div>
                         <div class="modal-footer">
                           <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
