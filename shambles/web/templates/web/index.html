@@ -17,8 +17,7 @@
               <a href="#t1"><li class="icon fa fa-bolt" id="uno"></li></a>
               <a href="#t2"><li class="icon fa fa-keyboard-o" id="dos"></li></a>
               <a href="#t3"><li class="icon fa fa-rocket" id="tres"></li></a>
-              <a href="#t4"><li class="icon fa fa-dribbble" id="cuatro"></li></a>
-              <a href="#t5"><li class="icon fa fa-plus-circle" id="cinco"></li></a>
+              <!-- <a href="#t4"><li class="icon fa fa-dribbble" id="cuatro"></li></a> -->
             </ul>
             <div class="page" id="p1">
               <div class="center_div">
@@ -39,9 +38,9 @@
                     <div class="modal-dialog" role="document">
                       <div class="modal-content">
                         <div class="modal-body">
-                          <select class="form-control" id="exampleFormControlSelect1">
-                            <option>Sang</option>
-                            <option>-----</option>
+                          <select name="select_filter" class="form-control" id="exampleFormControlSelect1">
+                            <option value="blood">Sang</option>
+                            <option value="none">-----</option>
                           </select>
                         </div>
                         <div class="modal-footer">
@@ -98,28 +97,61 @@
                 </form> -->
               </div>
             </div>
-            <div class="page" id="p2">
-              <section class="icon fa fa-keyboard-o"><span class="title">Type</span></section>
+            <div style="z-index: 10;" class="page" id="p2">
+              <table class="table" style="width: 91%;">
+                <thead class="thead-dark">
+                  <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Filter</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Download</th>
+                    <th scope="col">Delete</th>
+                  </tr>
+                </thead>
+                {% for v in all_videos %}
+                  <tbody>
+                    <th scope="row">{{v.id}}</th>
+                    <th scope="row">{{v.title}}</th>
+                    <th scope="row">
+                      <span class="badge badge-dark">{{v.tag}}</span>
+                    </th>
+                    <th scope="row">{{v.date}}</th>
+                    <th>
+                      <a href="{{ v.path }}" download>
+                        <input value="Download" class="btn btn-dark" type="button"></input>
+                      </a>
+                    </th>
+                    <th>
+                      <a href="{% url 'delete_video' v.id %}">
+                        <input value="Delete" class="btn btn-danger" type="button"></input>
+                      </a>
+                    </th>
+                  </tbody>
+                {% endfor %}
+              </table>
             </div>  
-            <div class="page" id="p3">
-              <section class="icon fa fa-rocket"><span class="title">Rocket</span></section>
+            <div style="z-index: 10;" class="page overflow-auto" id="p3">
+                {% for v in all_videos %}
+                  <div class="card-group">
+                    <div class="card">
+                      <video class="card-img-top" controls >
+                        <source src="{{ v.path }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                      </video>
+                      <div class="card-body">
+                        <h5 style="color:black;" class="card-title">{{v.title}}</h5>
+                        <p class="card-text"><small class="text-muted">{{v.date}}</small></p>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
             </div>
             <div class="page" id="p4">
-              <section class="icon fa fa-dribbble">
-                <span class="title">Dribbble</span>
                 <p class="hint">
                   <a href="https://dribbble.com/albertohartzet" target="_blank">Im ready to play, <span class="hint line-trough">invite me </span> find me</a>
                 </p>
                 <p class="hint">Already invited by <a href="http://www.dribbble.com/mrpeters" target="_blank">Stan Peters</a></p>
-              </section>
-            </div> 
-            <div class="page" id="p5">
-              <section class="icon fa fa-plus-circle">
-                <span class="title">More</span>
-                <p class="hint">
-                  <span>You love one page & CSS only stuff? </span><br/>
-                  <a href="https://codepen.io/hrtzt/details/pgXMYb/" target="_blank">check this pen "Pure CSS One page vertical navigation"</a>
-                </p>
               </section>
             </div> 
           </div>

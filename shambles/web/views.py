@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 import cv2
 from .models import Video
 from .forms import VideoForm, UploadFileForm
@@ -12,20 +12,16 @@ import random
 # Create your views here.
 
 def index(request):
-    print('test')
+    all_videos = Video.objects.all()
     images = os.listdir("./web/static/images")
     sample = random.sample(images, k=4)
     print(sample)
     if request.method == 'POST':
-        print("a")
-        print(request.POST.getlist('images_form'))
-        print("b")
-        exit
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
             frames = []
-            print("form is valid")
-            print(request.FILES['file'])
+            filter_name = request.POST.get('select_filter')
+            title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
             print(capture)
             count = 0
@@ -42,10 +38,14 @@ def index(request):
                     size = (width,height)
             
             print(size)
+            #fourcc = cv2.VideoWriter_fourcc(*'MP4V')
             out = cv2.VideoWriter('./media/test.avi', 0, 30, size)
             for i in range(len(frames)):
                 out.write(frames[i])
             out.release()
+            os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/test'))
+            video = Video(title=title, path='./media/test.mp4', tag=filter_name)
+            video.save()
         print('submit form')
 
 
@@ -54,6 +54,11 @@ def index(request):
     context = {
         'form': form,
         'images': images,
-        'sample': sample
+        'sample': sample,
+        'all_videos': all_videos
     }
     return render(request, 'web/index.html', context)
+
+def delete_video(request, video_id):
+    Video.objects.get(pk=video_id).delete()
+    return redirect('index')
