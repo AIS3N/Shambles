@@ -8,14 +8,16 @@ import wave
 import sys
 import os
 import random
-
+import argparse
+from .functions import *
+from keras.applications.resnet50 import ResNet50
 # Create your views here.
 
 def index(request):
     all_videos = Video.objects.all()
     images = os.listdir("./web/static/images")
     sample = random.sample(images, k=4)
-    print(sample)
+    model = ResNet50()
     if request.method == 'POST':
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
@@ -28,11 +30,16 @@ def index(request):
             success = 1
             while success:
                 success, img = capture.read()
-                print("img")
-                print(img)
-                frames.append(img)
+                
+                if img is not None and not check_spider(model, img):
+                    frames.append(img)
+                else:
+                    print('--------------------')
+                    print("check : "+str(count))
+                    print("spider found")
+                    print('--------------------')  
                 # cv2.imwrite("frame%d.jpg" % count, img)
-                # count += 1
+                count += 1
                 if img is not None:
                     height, width, layers = img.shape
                     size = (width,height)

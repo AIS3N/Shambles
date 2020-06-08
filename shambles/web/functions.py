@@ -1,0 +1,26 @@
+from keras.preprocessing.image import load_img
+from keras.preprocessing.image import img_to_array
+
+# from keras.applications.vgg16 import preprocess_input
+# from keras.applications.vgg16 import decode_predictions
+# from keras.applications.vgg16 import VGG16
+
+from keras.applications.resnet50 import ResNet50
+from keras.applications.resnet50 import preprocess_input
+from keras.applications.imagenet_utils import decode_predictions
+import numpy as np
+import cv2
+
+def check_spider(model, image):
+    image = cv2.resize(image, (224, 224))
+    #image = load_img('test.png', target_size=(224, 224))
+    image = img_to_array(image)
+    image = image.reshape((1, image.shape[0], image.shape[1], image.shape[2]))
+    image = preprocess_input(image)
+    yhat = model.predict(image)
+    label = decode_predictions(yhat)
+    first_fives = np.array(label[0])
+    first_fives = first_fives[:5, [1]]
+    if "spider" in str(first_fives):
+        return True
+    return False
