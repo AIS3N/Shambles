@@ -18,9 +18,26 @@ def check_spider(model, image):
     image = image.reshape((1, image.shape[0], image.shape[1], image.shape[2]))
     image = preprocess_input(image)
     yhat = model.predict(image)
-    label = decode_predictions(yhat)
+    label = decode_predictions(yhat, top=20)
     first_fives = np.array(label[0])
-    first_fives = first_fives[:5, [1]]
-    if "spider" in str(first_fives):
+    first_fives = first_fives[:20, [1]]
+    spiders = ["tarantula", "spider"]
+    if any(spider in str(first_fives) for spider in spiders):
         return True
     return False
+
+# model = ResNet50()
+# image = load_img('test.png', target_size=(224, 224))
+# image = img_to_array(image)
+# image = image.reshape((1, image.shape[0], image.shape[1], image.shape[2]))
+# image = preprocess_input(image)
+# yhat = model.predict(image)
+# label = decode_predictions(yhat, top=20)
+# first_fives = np.array(label[0])
+# first_fives = first_fives[:20, [1]]
+# print(first_fives)
+# spiders = ["tarantula", "spider"]
+# if any(spider in str(first_fives) for spider in spiders):
+#     print("spider found")
+# else:
+#     print("spider not found")
