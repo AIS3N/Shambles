@@ -18,9 +18,9 @@ def check_spider(model, image):
     image = image.reshape((1, image.shape[0], image.shape[1], image.shape[2]))
     image = preprocess_input(image)
     yhat = model.predict(image)
-    label = decode_predictions(yhat, top=20)
+    label = decode_predictions(yhat, top=30)
     first_fives = np.array(label[0])
-    first_fives = first_fives[:20, [1]]
+    first_fives = first_fives[:30, [1]]
     spiders = ["tarantula", "spider"]
     if any(spider in str(first_fives) for spider in spiders):
         return True

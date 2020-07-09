@@ -7,6 +7,7 @@ import pyaudio
 import wave
 import sys
 import os
+import time
 import random
 import argparse
 from .functions import *
@@ -23,6 +24,7 @@ def index(request):
         if form.is_valid():
             frames = []
             filter_name = request.POST.get('select_filter')
+            process = request.POST.get('select_process')
             title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
             print(capture)
@@ -31,13 +33,16 @@ def index(request):
             while success:
                 success, img = capture.read()
                 
-                if img is not None and not check_spider(model, img):
-                    frames.append(img)
-                else:
-                    print('--------------------')
-                    print("check : "+str(count))
-                    print("spider found")
-                    print('--------------------')  
+                if img is not None:
+                    if filter_name == 'spider' and check_spider(model, img):
+                        if process == "blur":
+                            frames.append(cv2.GaussianBlur(img,(13,13),cv2.BORDER_DEFAULT))
+                        print('--------------------')
+                        print("check : "+str(count))
+                        print("spider found")
+                        print('--------------------')  
+                    else:
+                        frames.append(img)
                 # cv2.imwrite("frame%d.jpg" % count, img)
                 count += 1
                 if img is not None:
@@ -50,8 +55,9 @@ def index(request):
             for i in range(len(frames)):
                 out.write(frames[i])
             out.release()
-            os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/test'))
-            video = Video(title=title, path='./media/test.mp4', tag=filter_name)
+            ts = time.time()
+            os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/'+title+'_'+'_'+filter_name+''+process+str(ts)+'_edited'))
+            video = Video(title=title, path='./media/'+title+'_'+'_'+filter_name+''+process+str(ts)+'_edited.mp4', tag=filter_name)
             video.save()
         print('submit form')
 
