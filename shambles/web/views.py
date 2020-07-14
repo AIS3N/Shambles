@@ -16,7 +16,7 @@ from keras.applications.resnet50 import ResNet50
 
 def index(request):
     all_videos = Video.objects.all()
-    images = os.listdir("./web/static/images")
+    images = os.listdir("./media/new_images")
     sample = random.sample(images, k=4)
     model = ResNet50()
     if request.method == 'POST':
@@ -56,8 +56,8 @@ def index(request):
                 out.write(frames[i])
             out.release()
             ts = int(time.time())
-            os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/'+title.split(".")[0]+'_'+'_'+filter_name+''+process+str(ts)+'_edited'))
-            video = Video(title=title.split(".")[0]+'_'+'_'+filter_name+''+process+str(ts)+'_edited.mp4', path='./media/'+title+'_'+'_'+filter_name+''+process+str(ts)+'_edited.mp4', tag=filter_name)
+            os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/'+title.split(".")[0]+'_'+'_'+filter_name+'_'+process+str(ts)+'_edited'))
+            video = Video(title=title.split(".")[0]+'_'+'_'+filter_name+''+process+str(ts)+'_edited.mp4', path='./media/'+title+'_'+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', tag=filter_name)
             video.save()
         print('submit form')
 
