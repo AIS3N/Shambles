@@ -10,6 +10,8 @@ from keras.applications.resnet50 import preprocess_input
 from keras.applications.imagenet_utils import decode_predictions
 import numpy as np
 import cv2
+import random
+import time
 
 def check_spider(model, image):
     image = cv2.resize(image, (224, 224))
@@ -25,6 +27,12 @@ def check_spider(model, image):
     if any(spider in str(first_fives) for spider in spiders):
         return True
     return False
+
+def get_images_from_video(image, type_name):
+    nbr = random.randint(1, 64)
+    if nbr == 1:
+        ts = int(time.time())
+        cv2.imwrite('./media/new_images/'+type_name+'_'+str(ts)+'.jpg', image)
 
 # model = ResNet50()
 # image = load_img('test.png', target_size=(224, 224))

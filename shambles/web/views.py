@@ -32,7 +32,7 @@ def index(request):
             success = 1
             while success:
                 success, img = capture.read()
-                
+                get_images_from_video(img, filter_name)
                 if img is not None:
                     if filter_name == 'spider' and check_spider(model, img):
                         if process == "blur":
@@ -55,7 +55,7 @@ def index(request):
             for i in range(len(frames)):
                 out.write(frames[i])
             out.release()
-            ts = time.time()
+            ts = int(time.time())
             os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/'+title.split(".")[0]+'_'+'_'+filter_name+''+process+str(ts)+'_edited'))
             video = Video(title=title.split(".")[0]+'_'+'_'+filter_name+''+process+str(ts)+'_edited.mp4', path='./media/'+title+'_'+'_'+filter_name+''+process+str(ts)+'_edited.mp4', tag=filter_name)
             video.save()
