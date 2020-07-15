@@ -38,10 +38,11 @@
                     <div class="modal-dialog" role="document">
                       <div class="modal-content">
                         <div class="modal-body">
-                          <label style="color: #000;">Choisissez le filtre</label>
+                          <label style="color: #000;">Choose the filter</label>
                           <select name="select_filter" class="form-control" id="exampleFormControlSelect1">
-                            <option value="spider">Araignée</option>
-                            <option value="none">-----</option>
+                            {% for filter in filters%}
+                              <option value="{{ filter }}">{{ filter }}</option>
+                            {% endfor %}
                           </select>
                           <select name="select_process" class="form-control" id="exampleFormControlSelect2">
                             <option value="cut">Découpage</option>
@@ -64,7 +65,7 @@
                       <div class="modal-content">
 
                         <div class="modal-header">
-                          <h5 style="color: black;"class="modal-title">Sélectionnez les images qui contiennent du sang</h5>
+                          <h5 style="color: black;"class="modal-title">{{ random_qst.title }}</h5>
                           <button style="width: unset; height: unset;" type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span style="margin-top: unset;"aria-hidden="true">&times;</span>
                           </button>
@@ -76,8 +77,7 @@
                             <div class="col-6">
                               <input value="blood" name="images_form" type="checkbox" id="id{{img}}">
                               <label for='id{{img}}'>
-                                {% static "images/" as baseUrl %}
-                                <img class="img_form" width=400 src="{{ baseUrl }}/{{ img }}">
+                                <img class="img_form" width=400 src="media/new_images/{{ img }}">
                               </label>
                             </div>
                           {% endfor %}

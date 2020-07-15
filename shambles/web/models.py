@@ -11,7 +11,17 @@ class Video(models.Model):
     def __str__(self):
         return self.title + ": " + str(self.vid)
 
+class ImageFilter(models.Model):
+    name = models.CharField(max_length=200)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name='filter'
+
+    def __str__(self):
+        return self.name
+
 class ImageQuestion(models.Model):
     title = models.CharField(max_length=2000)
-    contains = models.BooleanField()
+    image_filter = models.ForeignKey(ImageFilter, on_delete=models.CASCADE, default=1)
 

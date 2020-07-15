@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 import cv2
-from .models import Video
+from .models import Video, ImageQuestion, ImageFilter
 from .forms import VideoForm, UploadFileForm
 import numpy as np
 import pyaudio
@@ -16,8 +16,13 @@ from keras.applications.resnet50 import ResNet50
 
 def index(request):
     all_videos = Video.objects.all()
+    filters = ImageFilter.objects.all()
     images = os.listdir("./media/new_images")
-    sample = random.sample(images, k=4)
+    questions = ImageQuestion.objects.all()
+    random_qst = random.choice(questions)
+    images_filters = [elem for elem in images if elem.startswith(random_qst.image_filter.name)]
+    sample = random.sample(images_filters, k=4)
+    print(sample)
     model = ResNet50()
     if request.method == 'POST':
         form = UploadFileForm(request.POST, request.FILES)
@@ -68,7 +73,9 @@ def index(request):
         'form': form,
         'images': images,
         'sample': sample,
-        'all_videos': all_videos
+        'all_videos': all_videos,
+        'qst': random_qst,
+        'filters': filters
     }
     return render(request, 'web/index.html', context)
 
