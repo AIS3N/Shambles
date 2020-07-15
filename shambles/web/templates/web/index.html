@@ -74,13 +74,13 @@
                         <div class="modal-body">
                           <div class="row">
                             {% for img in sample %}
-                            <div class="col-6">
-                              <input value="blood" name="images_form" type="checkbox" id="id{{img}}">
-                              <label for='id{{img}}'>
-                                <img class="img_form" width=400 src="media/new_images/{{ img }}">
-                              </label>
-                            </div>
-                          {% endfor %}
+                              <div class="col-6">
+                                <input value="{{img}}" name="images_form" type="checkbox" id="id{{img}}">
+                                <label for='id{{img}}'>
+                                  <img class="img_form" width=400 src="media/new_images/{{ img }}">
+                                </label>
+                              </div>
+                            {% endfor %}
                           </div>
                         </div>
                         <div class="modal-footer">

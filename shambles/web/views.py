@@ -12,6 +12,7 @@ import random
 import argparse
 from .functions import *
 from keras.applications.resnet50 import ResNet50
+import shutil
 # Create your views here.
 
 def index(request):
@@ -30,6 +31,9 @@ def index(request):
             frames = []
             filter_name = request.POST.get('select_filter')
             process = request.POST.get('select_process')
+            list_valid_images = request.POST.get('images_form')
+            for img in list_valid_images:
+                os.rename("media/new_images/"+img, "media/valid_images/"+img)
             title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
             print(capture)
@@ -61,8 +65,8 @@ def index(request):
                 out.write(frames[i])
             out.release()
             ts = int(time.time())
-            os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/'+title.split(".")[0]+'_'+'_'+filter_name+'_'+process+str(ts)+'_edited'))
-            video = Video(title=title.split(".")[0]+'_'+'_'+filter_name+''+process+str(ts)+'_edited.mp4', path='./media/'+title+'_'+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', tag=filter_name)
+            os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited'))
+            video = Video(title=title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', path='./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', tag=filter_name)
             video.save()
         print('submit form')
 
