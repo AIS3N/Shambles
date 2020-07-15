@@ -31,8 +31,10 @@ def index(request):
             frames = []
             filter_name = request.POST.get('select_filter')
             process = request.POST.get('select_process')
-            list_valid_images = request.POST.get('images_form')
+            list_valid_images = request.POST.getlist('images_form')
+            print(list_valid_images)
             for img in list_valid_images:
+                print(img)
                 os.rename("media/new_images/"+img, "media/valid_images/"+img)
             title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
