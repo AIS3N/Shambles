@@ -1,2 +1,3 @@
 *.pyc
-shambles/web/__pycache__/_
+shambles/web/__pycache__/
+shambles/media/new_images/*.jpg_
