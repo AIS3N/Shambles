@@ -18,11 +18,6 @@ from imageai.Prediction.Custom import CustomImagePrediction
 # Create your views here.
 
 def index(request):
-    prediction = CustomImagePrediction()
-    prediction.setModelTypeAsResNet()
-    prediction.setModelPath("models/model_ex-010_acc-0.917352.h5")
-    prediction.setJsonPath("models/model_ex-010_acc-0.917352.json")
-    prediction.loadFullModel(num_objects=4)
     all_videos = Video.objects.all()
     filters = ImageFilter.objects.all()
     images = os.listdir("./media/new_images")
@@ -41,6 +36,16 @@ def index(request):
             filter_name = request.POST.get('select_filter')
             process = request.POST.get('select_process')
             list_valid_images = request.POST.getlist('images_form')
+            prediction = CustomImagePrediction()
+            prediction.setModelTypeAsResNet()
+            if filter_name == 'snake':
+                prediction.setModelPath("models/model_ex-010_acc-0.917352.h5")
+                prediction.setJsonPath("models/model_ex-010_acc-0.917352.json")
+                prediction.loadFullModel(num_objects=4)
+            else:
+                prediction.setModelPath("models/violence_models_model_ex-011_acc-0.955729.h5")
+                prediction.setJsonPath("models/violence_json_model_class.json")
+                prediction.loadFullModel(num_objects=2)
             print(list_valid_images)
             for img in list_valid_images:
                 print(img)
@@ -61,12 +66,26 @@ def index(request):
                         print("check : "+str(count))
                         print("spider found")
                         print('--------------------')
-                    if filter_name == 'snake' and check_snake(prediction, img):
+                    elif filter_name == 'snake' and check_snake(prediction, img):
                         if process == "blur":
                             frames.append(cv2.GaussianBlur(img,(13,13),cv2.BORDER_DEFAULT))
                         print('--------------------')
                         print("check : "+str(count))
                         print("snake found")
+                        print('--------------------')
+                    elif filter_name == 'fire' and check_fire(prediction, img):
+                        if process == "blur":
+                            frames.append(cv2.GaussianBlur(img,(13,13),cv2.BORDER_DEFAULT))
+                        print('--------------------')
+                        print("check : "+str(count))
+                        print("fire found")
+                        print('--------------------')
+                    elif filter_name == 'smoking' and check_smoking(prediction, img):
+                        if process == "blur":
+                            frames.append(cv2.GaussianBlur(img,(13,13),cv2.BORDER_DEFAULT))
+                        print('--------------------')
+                        print("check : "+str(count))
+                        print("smoking found")
                         print('--------------------')  
                     else:
                         frames.append(img)

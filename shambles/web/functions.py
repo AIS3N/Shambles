@@ -46,6 +46,24 @@ def check_snake(model, image):
         return True
     return False
 
+def check_fire(model, image):
+    predictions, probabilities = model.predictImage(image, input_type="array")
+    print(predictions)
+    print(probabilities)
+    print("--------")
+    if "Fire" in predictions and probabilities[0] >= 80:
+        return True
+    return False
+
+def check_smoking(model, image):
+    predictions, probabilities = model.predictImage(image, input_type="array")
+    print(predictions)
+    print(probabilities)
+    print("--------")
+    if "Smoking" in predictions and probabilities[0] >= 80:
+        return True
+    return False
+
 #print(predictions , " : " , probabilities)
 
 
