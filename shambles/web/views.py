@@ -13,14 +13,23 @@ import argparse
 from .functions import *
 from keras.applications.resnet50 import ResNet50
 import shutil
+import tensorflow as tf
+from imageai.Prediction.Custom import CustomImagePrediction
 # Create your views here.
 
 def index(request):
+    prediction = CustomImagePrediction()
+    prediction.setModelTypeAsResNet()
+    prediction.setModelPath("models/model_ex-010_acc-0.917352.h5")
+    prediction.setJsonPath("models/model_ex-010_acc-0.917352.json")
+    prediction.loadFullModel(num_objects=4)
     all_videos = Video.objects.all()
     filters = ImageFilter.objects.all()
     images = os.listdir("./media/new_images")
     questions = ImageQuestion.objects.all()
+    print(questions)
     random_qst = random.choice(questions)
+    print(random_qst.title)
     images_filters = [elem for elem in images if elem.startswith(random_qst.image_filter.name)]
     sample = random.sample(images_filters, k=4)
     print(sample)
@@ -43,14 +52,21 @@ def index(request):
             success = 1
             while success:
                 success, img = capture.read()
-                get_images_from_video(img, filter_name)
                 if img is not None:
+                    get_images_from_video(img, filter_name)
                     if filter_name == 'spider' and check_spider(model, img):
                         if process == "blur":
                             frames.append(cv2.GaussianBlur(img,(13,13),cv2.BORDER_DEFAULT))
                         print('--------------------')
                         print("check : "+str(count))
                         print("spider found")
+                        print('--------------------')
+                    if filter_name == 'snake' and check_snake(prediction, img):
+                        if process == "blur":
+                            frames.append(cv2.GaussianBlur(img,(13,13),cv2.BORDER_DEFAULT))
+                        print('--------------------')
+                        print("check : "+str(count))
+                        print("snake found")
                         print('--------------------')  
                     else:
                         frames.append(img)

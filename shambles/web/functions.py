@@ -13,6 +13,9 @@ import cv2
 import random
 import time
 
+import tensorflow as tf
+from imageai.Prediction.Custom import CustomImagePrediction
+
 def check_spider(model, image):
     image = cv2.resize(image, (224, 224))
     #image = load_img('test.png', target_size=(224, 224))
@@ -33,6 +36,18 @@ def get_images_from_video(image, type_name):
     if nbr == 1:
         ts = int(time.time())
         cv2.imwrite('./media/new_images/'+type_name+'_'+str(ts)+'.jpg', image)
+
+def check_snake(model, image):
+    predictions, probabilities = model.predictImage(image, input_type="array")
+    print(predictions)
+    print(probabilities)
+    print("--------")
+    if "Snake" in predictions and probabilities[0] >= 80:
+        return True
+    return False
+
+#print(predictions , " : " , probabilities)
+
 
 # model = ResNet50()
 # image = load_img('test.png', target_size=(224, 224))
