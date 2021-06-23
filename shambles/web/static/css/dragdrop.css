@@ -30,35 +30,7 @@ body{
     outline: none;
     opacity: 0;
   }
-  form button{
-    margin: 0;
-    color: #fff;
-    background: #16a085;
-    border: none;
-    width: 508px;
-    height: 35px;
-    margin-top: -20px;
-    margin-left: -4px;
-    border-radius: 4px;
-    border-bottom: 4px solid #117A60;
-    transition: all .2s ease;
-    outline: none;
-  }
-  .submit_input{
-    opacity: 1;
-    margin: 0;
-    color: #fff;
-    background: #16a085;
-    border: none;
-    width: 508px;
-    height: 35px;
-    margin-top: 0px;
-    margin-left: -4px;
-    border-radius: 4px;
-    border-bottom: 4px solid #117A60;
-    transition: all .2s ease;
-    outline: none;
-  }
+
   form button:hover{
     background: #149174;
       color: #0C5645;
@@ -66,3 +38,22 @@ body{
   form button:active{
     border:0;
   }  
+
+  .submit_input {
+    outline: none;
+    padding: 12px;
+    min-width: 200px;
+    border-radius: 2px;
+    border: 2px solid #ff6363;
+    text-align: center;
+    font-size: 1em;
+    color: #ff6363;
+    background-color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+#id_file {
+  height: 200px;
+}

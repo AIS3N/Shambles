@@ -4,8 +4,9 @@
 {% load static %}
 
 {% block content %}
-<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.min.css">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
 <link rel="stylesheet" type="text/css" href="{% static '/css/style.css' %}">
 <link rel="stylesheet" type="text/css" href="{% static '/css/dragdrop.css' %}">
 
@@ -16,193 +17,218 @@
     }
 </style>
 
+<div class="nav-screen">
+  <i class="fa fa-times fa-3x"></i>
+  <div class="nav-container">
+    <div class="nav-links">
+      <ul id='myMenu'>
+        <li data-menuanchor="secondPage"><a href="#upload">UPLOAD</a></li>
+        <li data-menuanchor="thirdPage"><a href="#streaming">STREAMING</a></li>
+        <li data-menuanchor="fourthPage"><a href="#videos">VIDEOS</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
 
-<div class="ct" id="t1">
-    <div class="ct" id="t2">
-      <div class="ct" id="t3">
-        <div class="ct" id="t4">
-           <div class="ct" id="t5">
-            <ul id="menu">
-              <a href="#t1"><li class="icon fa fa-bolt" id="uno"></li></a>
-              <a href="#t2"><li class="icon fa fa-keyboard-o" id="dos"></li></a>
-              <a href="#t3"><li class="icon fa fa-rocket" id="tres"></li></a>
-              <!-- <a href="#t4"><li class="icon fa fa-dribbble" id="cuatro"></li></a> -->
-            </ul>
-            <div class="page" id="p1">
-              <div class="center_div">
-                <span style="font-size: 50px; margin: 10px; margin-left: 75px;" class="fa fa-bolt"> <span style="font-family: cursive;">SHAMBLES</span></span>
-                <!-- <section class="icon fa fa-bolt"><span class="title">SHAMBLES</span></section> -->
-                <form action="" method="post" enctype="multipart/form-data">
-                  {% csrf_token %}
-                  {{ form }}
-                  <p style="font-size: 25px;">Drag your files here or click in this area.</p>
-                  <!-- <input class="submit_input" type="submit" value="Submit"> -->
-                  <!-- Button trigger modal -->
-                  <button class="submit_input" style="position: absolute; z-index: 5;" type="button" class="btn btn-primary" data-toggle="modal" data-target="#filterModal">
-                      Submit
-                  </button>
+<div id="fullpage">
 
-                  <!-- Modal -->
-                  <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog" role="document">
-                      <div class="modal-content">
-                        <div class="modal-body">
-                          <label style="color: #000;">Choose the filter</label>
-                          <select name="select_filter" class="form-control" id="exampleFormControlSelect1">
-                            {% for filter in filters%}
-                              <option value="{{ filter }}">{{ filter }}</option>
-                            {% endfor %}
-                          </select>
-                          <select name="select_process" class="form-control" id="exampleFormControlSelect2">
-                            <option value="cut">Découpage</option>
-                            <option value="blur">Floutage</option>
-                          </select>
-                        </div>
-                        <div class="modal-footer">
-                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                          {% if random_boolean == True %}
-                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#imagesFormModal">Submit</button>
-                          {% else %}
-                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#boxFormModal">Submit</button>
-                          {% endif %}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+  <!-- begin section -->
 
-                  <!-- Modal -->
-                  <div class="modal fade" id="imagesFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog" role="document">
-                      <div class="modal-content">
+  <div class="section aboutme" data-anchor="aboutme">
+    <div class="opaque-bg animated fadeInDown">
+      <h1 style="color:white"><span style="color:#FF6363">/</span>SHAMBLES</h1>
+      <p><span id="holder"></span><span class="blinking-cursor"></span></p>
+    </div>
+    <i id="moveDown" class="fa fa-chevron-down fa-3x bounce"></i>
+  </div>
+  <!-- end section -->
 
-                        <div class="modal-header">
-                          <h5 style="color: black;"class="modal-title">{{ qst.title }}</h5>
-                          <button style="width: unset; height: unset;" type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span style="margin-top: unset;"aria-hidden="true">&times;</span>
-                          </button>
-                        </div>
+  <!-- begin section -->
 
-                        <div class="modal-body">
-                          <div class="row">
-                            {% for img in sample %}
-                              <div class="col-6">
-                                <input value="{{img}}" name="images_form" type="checkbox" id="id{{img}}">
-                                <label for='id{{img}}'>
-                                  <img class="img_form" width=400 src="media/new_images/{{ img }}">
-                                </label>
-                              </div>
-                            {% endfor %}
-                          </div>
-                        </div>
-                        <div class="modal-footer">
-                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                          <!-- <button type="button" class="btn btn-primary">Submit</button> -->
-                          <input style="opacity: 1; position: relative;"class="btn btn-success" type="submit" value="Submit">
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+  <div class="section" data-anchor="skills">
+    <div class="content">
+      <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form }}
+        <p style="font-size: 25px;">Drag your files here or click in this area.</p>
+        <!-- <input class="submit_input" type="submit" value="Submit"> -->
+        <!-- Button trigger modal -->
+        <button class="submit_input" type="button" class="btn btn-lg" data-toggle="modal" data-target="#filterModal">
+            Submit
+        </button>
 
-                  <!-- Modal -->
-                  <div class="modal fade" id="boxFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog" role="document">
-                      <div class="modal-content">
-
-                        <div class="modal-header">
-                          <h5 style="color: black;"class="modal-title">Encadrer l'arme</h5>
-                          <button style="width: unset; height: unset;" type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span style="margin-top: unset;"aria-hidden="true">&times;</span>
-                          </button>
-                        </div>
-
-                        <div class="modal-body">
-                          <div class="row">
-                            <div class="container-canvas">
-                              <canvas id="puppyCanvas" width="300" height="300" style="border:2px solid black" onclick="storeGuess(event)"></canvas>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="modal-footer">
-                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                          <!-- <button type="button" class="btn btn-primary">Submit</button> -->
-                          <input style="opacity: 1; position: relative;"class="btn btn-success" type="submit" value="Submit">
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                </form>
-                
-                <!-- <form action="" method="POST" enctype="multipart/form-data">
-                  {% csrf_token %}
-                  <input name="file" type="file">
-                  <p style="font-size: 25px;">Drag your files here or click in this area.</p>
-                  <input class="submit_input" type="submit" value="Submit"/>
-                </form> -->
+        <!-- Modal -->
+        <div class="modal fade" id="filterModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-body">
+                <label style="color: #000;">Choose the filter</label>
+                <select name="select_filter" class="form-control" id="exampleFormControlSelect1">
+                  {% for filter in filters%}
+                    <option value="{{ filter }}">{{ filter }}</option>
+                  {% endfor %}
+                </select>
+                <select name="select_process" class="form-control" id="exampleFormControlSelect2">
+                  <option value="cut">Découpage</option>
+                  <option value="blur">Floutage</option>
+                </select>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                {% if random_boolean == True %}
+                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#imagesFormModal">Submit</button>
+                {% else %}
+                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#boxFormModal">Submit</button>
+                {% endif %}
               </div>
             </div>
-            <div style="z-index: 10;" class="page" id="p2">
-              <table class="table" style="width: 91%;">
-                <thead class="thead-dark">
-                  <tr>
-                    <th scope="col">Id</th>
-                    <th scope="col">Title</th>
-                    <th scope="col">Filter</th>
-                    <th scope="col">Date</th>
-                    <th scope="col">Download</th>
-                    <th scope="col">Delete</th>
-                  </tr>
-                </thead>
-                {% for v in all_videos %}
-                  <tbody>
-                    <th scope="row">{{v.id}}</th>
-                    <th scope="row">{{v.title}}</th>
-                    <th scope="row">
-                      <span class="badge badge-dark">{{v.tag}}</span>
-                    </th>
-                    <th scope="row">{{v.date}}</th>
-                    <th>
-                      <a href="{{ v.path }}" download>
-                        <input value="Download" class="btn btn-dark" type="button"></input>
-                      </a>
-                    </th>
-                    <th>
-                      <a href="{% url 'delete_video' v.id %}">
-                        <input value="Delete" class="btn btn-danger" type="button"></input>
-                      </a>
-                    </th>
-                  </tbody>
-                {% endfor %}
-              </table>
-            </div>  
-            <div style="z-index: 10;" class="page overflow-auto" id="p3">
-                {% for v in all_videos %}
-                  <div class="card-group">
-                    <div class="card">
-                      <video class="card-img-top" controls >
-                        <source src="{{ v.path }}" type="video/mp4">
-                        Your browser does not support the video tag.
-                      </video>
-                      <div class="card-body">
-                        <h5 style="color:black;" class="card-title">{{v.title}}</h5>
-                        <p class="card-text"><small class="text-muted">{{v.date}}</small></p>
-                      </div>
-                    </div>
-                  </div>
-                {% endfor %}
-            </div>
-            <div class="page" id="p4">
-                <p class="hint">
-                  <a href="https://dribbble.com/albertohartzet" target="_blank">Im ready to play, <span class="hint line-trough">invite me </span> find me</a>
-                </p>
-                <p class="hint">Already invited by <a href="http://www.dribbble.com/mrpeters" target="_blank">Stan Peters</a></p>
-              </section>
-            </div> 
           </div>
         </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="imagesFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+
+              <div class="modal-header">
+                <h5 style="color: black;"class="modal-title">{{ qst.title }}</h5>
+                <button style="width: unset; height: unset;" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span style="margin-top: unset;"aria-hidden="true">&times;</span>
+                </button>
+              </div>
+
+              <div class="modal-body">
+                <div class="row">
+                  {% for img in sample %}
+                    <div class="col-6">
+                      <input value="{{img}}" name="images_form" type="checkbox" id="id{{img}}">
+                      <label for='id{{img}}'>
+                        <img class="img_form" width=200 src="media/new_images/{{ img }}">
+                      </label>
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <!-- <button type="button" class="btn btn-primary">Submit</button> -->
+                <input style="opacity: 1; position: relative;"class="btn btn-success" type="submit" value="Submit">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal fade" id="boxFormModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+
+              <div class="modal-header">
+                <h5 style="color: black;"class="modal-title">Encadrer l'arme</h5>
+                <button style="width: unset; height: unset;" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span style="margin-top: unset;"aria-hidden="true">&times;</span>
+                </button>
+              </div>
+
+              <div class="modal-body">
+                <div class="row">
+                  <div class="container-canvas">
+                    <canvas id="puppyCanvas" width="300" height="300" style="border:2px solid black" onclick="storeGuess(event)"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <!-- <button type="button" class="btn btn-primary">Submit</button> -->
+                <input style="opacity: 1; position: relative;"class="btn btn-success" type="submit" value="Submit">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+  <!-- end section -->
+
+  <!-- begin section -->
+
+  <div class="section" data-anchor="projects">
+    <div class="content-slide">
+      {% for v in all_videos %}
+        <div class="slide">
+          <h1>{{v.title}}</h1>
+          <p>{{v.date}}</p>
+          <video class="card-img-top" controls >
+            <source src="{{ v.path }}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <!-- end section -->
+
+  <!-- begin section -->
+
+  <div class="section" data-anchor="videos">
+    <div class="content wow fadeInDown" data-wow-delay="0.2s">
+      <h1>MES VIDEOS</h1>
+      <br>
+      <table class="table" style="width: 91%; color:white;">
+        <thead class="thead-dark">
+          <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Title</th>
+            <th scope="col">Filter</th>
+            <th scope="col">Date</th>
+            <th scope="col">Download</th>
+            <th scope="col">Delete</th>
+          </tr>
+        </thead>
+        {% for v in all_videos %}
+          <tbody>
+            <th scope="row">{{v.id}}</th>
+            <th scope="row">{{v.title}}</th>
+            <th scope="row">
+              <span class="badge badge-dark">{{v.tag}}</span>
+            </th>
+            <th scope="row">{{v.date}}</th>
+            <th>
+              <a href="{{ v.path }}" download>
+                <input value="Download" class="btn btn-dark" type="button"></input>
+              </a>
+            </th>
+            <th>
+              <a href="{% url 'delete_video' v.id %}">
+                <input value="Delete" class="btn btn-danger" type="button"></input>
+              </a>
+            </th>
+          </tbody>
+        {% endfor %}
+      </table>
+
+    </div>
+  </div>
+  <!-- end section -->
+
+  <!-- begin section -->
+
+  <div class="section fp-auto-height">
+    <div class="footer">
+      <p>CONTACT</p>
+      <div class="social-links">
+        <span><a href="https://www.linkedin.com/in/demirel-smajovic-537b8713a/" target="_blank"><i class="fa fa-linkedin fa-2x"></i></a></span>
+        <span><a href="https://gitlab.com/demirel.sc/shambles/" target="_blank"><i class="fa fa-github fa-2x"></i></a></span>
       </div>
     </div>
   </div>
+  <!-- end section -->
+
+</div>
+
+
 
   <div class="modal" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
@@ -224,9 +250,12 @@
     </div>
   </div>
 
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>  <script>
+  <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.min.js"></script>  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/2.7.4/jquery.fullPage.min.js"></script>  
+
+  <script>
     $(document).ready(function(){
       $('form input').change(function () {
         $('form p').text(this.files.length + " file(s) selected");
@@ -237,21 +266,20 @@
       });
     });
 
-    var rectangle = [[0, 0], [0, 0], [0, 0] , [0, 0]];
-    var click = 0;
-    count = 0;
-    var canvas = document.getElementById("puppyCanvas");
-    var ctx = canvas.getContext("2d");
-    var background = new Image();
-    background.src = "https://image.shutterstock.com/image-photo/hand-holding-gun-on-white-260nw-232648147.jpg";
-    background.onload = function(){
-    ctx.drawImage(background,0,0, 300, 300);   
-    }
+     var rectangle = [[0, 0], [0, 0], [0, 0] , [0, 0]];
+     var click = 0;
+     count = 0;
+     var canvas = document.getElementById("puppyCanvas");
+     var ctx = canvas.getContext("2d");
+     var background = new Image();
+     background.src = "https://image.shutterstock.com/image-photo/hand-holding-gun-on-white-260nw-232648147.jpg";
+     background.onload = function(){
+     ctx.drawImage(background,0,0, 300, 300);   
+     }
     guessX = 0; //stores user's click on canvas
     guessY = 0; //stores user's click on canvas
 
     function storeGuess(event) {
-        console.log(rectangle)
         var x = event.offsetX;
         var y = event.offsetY;
         guessX = x;
@@ -341,6 +369,174 @@
             return true;
         return false;
     }
+
+    $(document).ready(function () {
+  // typing animation
+  (function ($) {
+    $.fn.writeText = function (content) {
+      var contentArray = content.split(""),
+        current = 0,
+        elem = this;
+      setInterval(function () {
+        if (current < contentArray.length) {
+          elem.text(elem.text() + contentArray[current++]);
+        }
+      }, 80);
+    };
+  })(jQuery);
+
+  // input text for typing animation
+  $("#holder").writeText("PLATEFORME DE STREAMING ET DE CENSURE AUTOMATISEE");
+
+  // initialize wow.js
+  new WOW().init();
+
+  // Push the body and the nav over by 285px over
+  var main = function () {
+    $(".fa-bars").click(function () {
+      $(".nav-screen").animate(
+        {
+          right: "0px"
+        },
+        200
+      );
+
+      $("body").animate(
+        {
+          right: "285px"
+        },
+        200
+      );
+    });
+
+    // Then push them back */
+    $(".fa-times").click(function () {
+      $(".nav-screen").animate(
+        {
+          right: "-285px"
+        },
+        200
+      );
+
+      $("body").animate(
+        {
+          right: "0px"
+        },
+        200
+      );
+    });
+
+    $(".nav-links a").click(function () {
+      $(".nav-screen").animate(
+        {
+          right: "-285px"
+        },
+        500
+      );
+
+      $("body").animate(
+        {
+          right: "0px"
+        },
+        500
+      );
+    });
+  };
+
+  $(document).ready(main);
+
+  // initiate full page scroll
+
+  $("#fullpage").fullpage({
+    scrollBar: true,
+    responsiveWidth: 400,
+    navigation: true,
+    navigationTooltips: ["home", "upload", "streaming", "videos", "contact"],
+    anchors: ["home", "upload", "streaming", "videos", "contact"],
+    menu: "#myMenu",
+    fitToSection: false,
+
+    afterLoad: function (anchorLink, index) {
+      var loadedSection = $(this);
+
+      //using index
+      if (index == 1) {
+        /* add opacity to arrow */
+        $(".fa-chevron-down").each(function () {
+          $(this).css("opacity", "1");
+        });
+        $(".header-links a").each(function () {
+          $(this).css("color", "white");
+        });
+        $(".header-links").css("background-color", "transparent");
+      } else if (index != 1) {
+        $(".header-links a").each(function () {
+          $(this).css("color", "black");
+        });
+        $(".header-links").css("background-color", "white");
+      }
+
+      //using index
+      if (index == 2) {
+        /* animate skill bars */
+        $(".skillbar").each(function () {
+          $(this)
+            .find(".skillbar-bar")
+            .animate(
+              {
+                width: $(this).attr("data-percent")
+              },
+              2500
+            );
+        });
+      }
+    }
+  });
+
+  // move section down one
+  $(document).on("click", "#moveDown", function () {
+    $.fn.fullpage.moveSectionDown();
+  });
+
+  // fullpage.js link navigation
+  $(document).on("click", "#skills", function () {
+    $.fn.fullpage.moveTo(2);
+  });
+
+  $(document).on("click", "#projects", function () {
+    $.fn.fullpage.moveTo(3);
+  });
+
+  $(document).on("click", "#videos", function () {
+    $.fn.fullpage.moveTo(4);
+  });
+
+  // smooth scrolling
+  $(function () {
+    $("a[href*=#]:not([href=#])").click(function () {
+      if (
+        location.pathname.replace(/^\//, "") ==
+          this.pathname.replace(/^\//, "") &&
+        location.hostname == this.hostname
+      ) {
+        var target = $(this.hash);
+        target = target.length
+          ? target
+          : $("[name=" + this.hash.slice(1) + "]");
+        if (target.length) {
+          $("html,body").animate(
+            {
+              scrollTop: target.offset().top
+            },
+            700
+          );
+          return false;
+        }
+      }
+    });
+  });
+});
+
   </script>
 
   {% endblock %}

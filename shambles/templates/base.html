@@ -1,21 +1,28 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <link rel="stylesheet" href="">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Web designer and front-end developer">
+    <link href='https://fonts.googleapis.com/css?family=Raleway:100,200,400,600' rel='stylesheet' type='text/css'>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/2.7.4/jquery.fullPage.min.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
     <title>{% block title %}Shambles{% endblock %}</title>
 </head>
 
 <div class="nav-header">
     <div class="nav-brand">
-        <img src="https://s3-us-west-2.amazonaws.com/parallax-theme/assets/bradlogo2.png">
+        <a href="#home"><img src="{% static '/images/shambles.png' %}" style="height:40px;"></a>
     </div>
     <i class="fa fa-bars fa-3x"></i>
     <div class="header-links">
         <ul>
-        <li data-menuanchor="fourthPage"><a href="#contact">CONTACT</a></li>
-        <li data-menuanchor="thirdPage"><a href="#portfolio">PORTFOLIO</a></li>
-        <li data-menuanchor="secondPage"><a href="#about">ABOUT</a></li>
+        <li><a href="{% url 'dashboard:index' %}">DASHBOARD</a></li>
+        <li data-menuanchor="fourthPage"><a href="#upload">DOWNLOAD</a></li>
+        <li data-menuanchor="thirdPage"><a href="#streaming">STREAMING</a></li>
+        <li data-menuanchor="secondPage"><a href="#videos">VIDEOS</a></li>
         </ul>
     </div>
 </div>
