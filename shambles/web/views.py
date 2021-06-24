@@ -53,6 +53,8 @@ def index(request):
             ok = tracker.init(frame, bbox)
 
             def blur(img):
+                print(img.shape)
+                print(img)
                 frame = img.copy()
                 ok, bbox = tracker.update(frame)
                 if ok:

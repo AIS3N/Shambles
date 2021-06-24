@@ -205,7 +205,7 @@ p {
 .aboutme {
   /* background: url("https://pa1.narvii.com/6356/290f5a073107fa433ab99d9a543826691e0fea15_hq.gif")
     no-repeat; */
-  background: url("../images/bg.jpg")
+  background: url("../images/bg.png")
   no-repeat;
   background-size: cover;
 }

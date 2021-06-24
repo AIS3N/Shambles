@@ -1,3 +1,4 @@
+{% load static %}
 <style>
     @import 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet';
 
@@ -188,6 +189,10 @@ body {
 
 .statistics .box p {
 	color: var(--dk-gray-400);
+}
+
+[class^=uil-]:before, [class*=" uil-"]:before {
+    line-height: inherit !important;
 }
 
 
@@ -391,20 +396,10 @@ body {
       <img
            class="rounded-pill img-fluid"
            width="65"
-           src="https://uniim1.shutterfly.com/ng/services/mediarender/THISLIFE/021036514417/media/23148907008/medium/1501685726/enhance"
+           src="{% static '/images/shambles.png' %}"
            alt="">
-      <div class="ms-2">
-        <h5 class="fs-6 mb-0">
-          <a class="text-decoration-none" href="#">Jone Doe</a>
-        </h5>
-        <p class="mt-1 mb-0">Lorem ipsum dolor sit amet consectetur.</p>
-      </div>
     </div>
-  
-    <div class="search position-relative text-center px-4 py-3 mt-2">
-      <input type="text" class="form-control w-100 border-0 bg-transparent" placeholder="Search here">
-      <i class="fa fa-search position-absolute d-block fs-6"></i>
-    </div>
+
   
     <ul class="categories list-unstyled">
       <li class="has-dropdown">
@@ -503,38 +498,7 @@ body {
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#toggle-navbar" aria-controls="toggle-navbar" aria-expanded="false" aria-label="Toggle navigation">
             <i class="uil-bars text-white"></i>
           </button>
-          <a class="navbar-brand" href="#">admin<span class="main-color">kit</span></a>
-        </div>
-        <div class="collapse navbar-collapse" id="toggle-navbar">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                Settings
-              </a>
-              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                <li>
-                  <a class="dropdown-item" href="#">My account</a>
-                </li>
-                <li><a class="dropdown-item" href="#">My inbox</a>
-                </li>
-                <li><a class="dropdown-item" href="#">Help</a>
-                </li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#">Log out</a></li>
-              </ul>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#"><i class="uil-comments-alt"></i><span>23</span></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#"><i class="uil-bell"></i><span>98</span></a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">
-                <i data-show="show-side-navigation1" class="uil-bars show-side-btn"></i>
-              </a>
-            </li>
-          </ul>
+          <a class="navbar-brand" href="#">SHAMBLES</a>
         </div>
       </div>
     </nav>
@@ -542,8 +506,8 @@ body {
     <div class="p-4">
       <div class="welcome">
         <div class="content rounded-3 p-3">
-          <h1 class="fs-3">Welcome to Dashboard</h1>
-          <p class="mb-0">Hello Jone Doe, welcome to your awesome dashboard!</p>
+          <h1 class="fs-3">Bienvenue sur le dashboard,</h1>
+          <p class="mb-0">Panel de gestion et analyse des ressources</p>
         </div>
       </div>
   
@@ -554,9 +518,9 @@ body {
               <i class="uil-envelope-shield fs-2 text-center bg-primary rounded-circle"></i>
               <div class="ms-3">
                 <div class="d-flex align-items-center">
-                  <h3 class="mb-0">1,245</h3> <span class="d-block ms-2">Emails</span>
+                  <h3 class="mb-0">1,245</h3> <span class="d-block ms-2">Images brutes</span>
                 </div>
-                <p class="fs-normal mb-0">Lorem ipsum dolor sit amet</p>
+                <p class="fs-normal mb-0">Images extraites de vidéos aléatoirement</p>
               </div>
             </div>
           </div>
@@ -565,9 +529,9 @@ body {
               <i class="uil-file fs-2 text-center bg-danger rounded-circle"></i>
               <div class="ms-3">
                 <div class="d-flex align-items-center">
-                  <h3 class="mb-0">34</h3> <span class="d-block ms-2">Projects</span>
+                  <h3 class="mb-0">34</h3> <span class="d-block ms-2">Images labelisées</span>
                 </div>
-                <p class="fs-normal mb-0">Lorem ipsum dolor sit amet</p>
+                <p class="fs-normal mb-0">Images labelisées par les utilisateurs (Ex: Gun)</p>
               </div>
             </div>
           </div>
@@ -576,9 +540,9 @@ body {
               <i class="uil-users-alt fs-2 text-center bg-success rounded-circle"></i>
               <div class="ms-3">
                 <div class="d-flex align-items-center">
-                  <h3 class="mb-0">5,245</h3> <span class="d-block ms-2">Users</span>
+                  <h3 class="mb-0">5,245</h3> <span class="d-block ms-2">Images labelisées et annotées</span>
                 </div>
-                <p class="fs-normal mb-0">Lorem ipsum dolor sit amet</p>
+                <p class="fs-normal mb-0">Images labelisées et annotées par les utilisateurs (Ex: Gun, [Coordonées de l'objet])</p>
               </div>
             </div>
           </div>
@@ -589,101 +553,14 @@ body {
         <div class="row">
           <div class="col-lg-6">
             <div class="chart-container rounded-2 p-3">
-              <h3 class="fs-6 mb-3">Chart title number one</h3>
+              <h3 class="fs-6 mb-3">Fiabilité de l'IA (en %)</h3>
               <canvas id="myChart"></canvas>
             </div>
           </div>
           <div class="col-lg-6">
             <div class="chart-container rounded-2 p-3">
-              <h3 class="fs-6 mb-3">Chart title number two</h3>
+              <h3 class="fs-6 mb-3">Evolution de la data</h3>
               <canvas id="myChart2"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
-  
-      <section class="admins mt-4">
-        <div class="row">
-          <div class="col-md-6">
-            <div class="box">
-              <!-- <h4>Admins:</h4> -->
-              <div class="admin d-flex align-items-center rounded-2 p-3 mb-4">
-                <div class="img">
-                  <img class="img-fluid rounded-pill"
-                       width="75" height="75"
-                       src="https://uniim1.shutterfly.com/ng/services/mediarender/THISLIFE/021036514417/media/23148906966/small/1501685402/enhance"
-                       alt="admin">
-                </div>
-                <div class="ms-3">
-                  <h3 class="fs-5 mb-1">Joge Lucky</h3>
-                  <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit.</p>
-                </div>
-              </div>
-              <div class="admin d-flex align-items-center rounded-2 p-3 mb-4">
-                <div class="img">
-                  <img class="img-fluid rounded-pill"
-                       width="75" height="75"
-                       src="https://uniim1.shutterfly.com/ng/services/mediarender/THISLIFE/021036514417/media/23148907137/small/1501685404/enhance"
-                       alt="admin">
-                </div>
-                <div class="ms-3">
-                  <h3 class="fs-5 mb-1">Joge Lucky</h3>
-                  <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit.</p>
-                </div>
-              </div>
-              <div class="admin d-flex align-items-center rounded-2 p-3">
-                <div class="img">
-                  <img class="img-fluid rounded-pill"
-                       width="75" height="75"
-                       src="https://uniim1.shutterfly.com/ng/services/mediarender/THISLIFE/021036514417/media/23148907019/small/1501685403/enhance"
-                       alt="admin">
-                </div>
-                <div class="ms-3">
-                  <h3 class="fs-5 mb-1">Joge Lucky</h3>
-                  <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="box">
-              <!-- <h4>Moderators:</h4> -->
-              <div class="admin d-flex align-items-center rounded-2 p-3 mb-4">
-                <div class="img">
-                  <img class="img-fluid rounded-pill"
-                       width="75" height="75"
-                       src="https://uniim1.shutterfly.com/ng/services/mediarender/THISLIFE/021036514417/media/23148907114/small/1501685404/enhance"
-                       alt="admin">
-                </div>
-                <div class="ms-3">
-                  <h3 class="fs-5 mb-1">Joge Lucky</h3>
-                  <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit.</p>
-                </div>
-              </div>
-              <div class="admin d-flex align-items-center rounded-2 p-3 mb-4">
-                <div class="img">
-                  <img class="img-fluid rounded-pill"
-                       width="75" height="75"
-                       src="https://uniim1.shutterfly.com/ng/services/mediarender/THISLIFE/021036514417/media/23148907086/small/1501685404/enhance"
-                       alt="admin">
-                </div>
-                <div class="ms-3">
-                  <h3 class="fs-5 mb-1">Joge Lucky</h3>
-                  <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit.</p>
-                </div>
-              </div>
-              <div class="admin d-flex align-items-center rounded-2 p-3">
-                <div class="img">
-                  <img class="img-fluid rounded-pill"
-                       width="75" height="75"
-                       src="https://uniim1.shutterfly.com/ng/services/mediarender/THISLIFE/021036514417/media/23148907008/medium/1501685726/enhance"
-                       alt="admin">
-                </div>
-                <div class="ms-3">
-                  <h3 class="fs-5 mb-1">Joge Lucky</h3>
-                  <p class="mb-0">Lorem ipsum dolor sit amet consectetur elit.</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -695,41 +572,19 @@ body {
             <div class="box bg-primary p-3">
               <i class="uil-eye"></i>
               <h3>5,154</h3>
-              <p class="lead">Page views</p>
+              <p class="lead">Uploads</p>
             </div>
           </div>
           <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
             <div class="box bg-danger p-3">
               <i class="uil-user"></i>
               <h3>245</h3>
-              <p class="lead">User registered</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3 mb-4 mb-md-0">
-            <div class="box bg-warning p-3">
-              <i class="uil-shopping-cart"></i>
-              <h3>5,154</h3>
-              <p class="lead">Product sales</p>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-3">
-            <div class="box bg-success p-3">
-              <i class="uil-feedback"></i>
-              <h3>5,154</h3>
-              <p class="lead">Transactions</p>
+              <p class="lead">Downloads</p>
             </div>
           </div>
         </div>
       </section>
   
-      <section class="charts mt-4">
-        <div class="chart-container p-3">
-          <h3 class="fs-6 mb-3">Chart title number three</h3>
-          <div style="height: 300px">
-            <canvas id="chart3" width="100%"></canvas>
-          </div>
-        </div>
-      </section>
     </div>
   </section>
 
@@ -761,14 +616,9 @@ function siblings(el) {
 	return siblings
 }
 
-const showAsideBtn = $('.show-side-btn')
 const sidebar = $('.sidebar')
 const wrapper = $('#wrapper')
 
-showAsideBtn.addEventListener('click', function () {
-	$(`#${this.dataset.show}`).classList.toggle('show-sidebar')
-	wrapper.classList.toggle('fullwidth')
-})
 
 if (window.innerWidth < 767) {
 	sidebar.classList.add('show-sidebar');
@@ -857,19 +707,11 @@ Chart.defaults.global.maintainAspectRatio = false
 var myChart = new Chart(document.getElementById('myChart'), {
 	type: 'bar',
 	data: {
-		labels: ["January", "February", "March", "April", 'May', 'June', 'August', 'September'],
+		labels: ["Janvier", "Février", "Mars", "Avril", 'Mai', 'Juin', 'Aout', 'Septembre'],
 		datasets: [{
-			label: "Lost",
+			label: "Gun",
 			data: [45, 25, 40, 20, 60, 20, 35, 25],
 			backgroundColor: "#0d6efd",
-			borderColor: 'transparent',
-			borderWidth: 2.5,
-			barPercentage: 0.4,
-		}, {
-			label: "Succes",
-			startAngle: 2,
-			data: [20, 40, 20, 50, 25, 40, 25, 10],
-			backgroundColor: "#dc3545",
 			borderColor: 'transparent',
 			borderWidth: 2.5,
 			barPercentage: 0.4,
@@ -896,23 +738,23 @@ var myChart = new Chart(document.getElementById('myChart'), {
 var chart = new Chart(document.getElementById('myChart2'), {
 	type: 'line',
 	data: {
-		labels: ["January", "February", "March", "April", 'May', 'June', 'August', 'September'],
+		labels: ["Janvier", "Février", "Mars", "Avril", 'Mai', 'Juin', 'Aout', 'Septembre'],
 		datasets: [{
-			label: "My First dataset",
+			label: "Images brutes",
 			data: [4, 20, 5, 20, 5, 25, 9, 18],
 			backgroundColor: 'transparent',
 			borderColor: '#0d6efd',
 			lineTension: .4,
 			borderWidth: 1.5,
 		}, {
-			label: "Month",
+			label: "Images labelisées",
 			data: [11, 25, 10, 25, 10, 30, 14, 23],
 			backgroundColor: 'transparent',
 			borderColor: '#dc3545',
 			lineTension: .4,
 			borderWidth: 1.5,
 		}, {
-			label: "Month",
+			label: "Images annotées",
 			data: [16, 30, 16, 30, 16, 36, 21, 35],
 			backgroundColor: 'transparent',
 			borderColor: '#f0ad4e',
@@ -935,63 +777,6 @@ var chart = new Chart(document.getElementById('myChart2'), {
 					display: false,
 				},
 			}]
-		}
-	}
-})
-
-var chart = document.getElementById('chart3');
-var myChart = new Chart(chart, {
-	type: 'line',
-	data: {
-		labels: ["One", "Two", "Three", "Four", "Five", 'Six', "Seven", "Eight"],
-		datasets: [{
-			label: "Lost",
-			lineTension: 0.2,
-			borderColor: '#d9534f',
-			borderWidth: 1.5,
-			showLine: true,
-			data: [3, 30, 16, 30, 16, 36, 21, 40, 20, 30],
-			backgroundColor: 'transparent'
-		}, {
-			label: "Lost",
-			lineTension: 0.2,
-			borderColor: '#5cb85c',
-			borderWidth: 1.5,
-			data: [6, 20, 5, 20, 5, 25, 9, 18, 20, 15],
-			backgroundColor: 'transparent'
-		},
-		{
-			label: "Lost",
-			lineTension: 0.2,
-			borderColor: '#f0ad4e',
-			borderWidth: 1.5,
-			data: [12, 20, 15, 20, 5, 35, 10, 15, 35, 25],
-			backgroundColor: 'transparent'
-		},
-		{
-			label: "Lost",
-			lineTension: 0.2,
-			borderColor: '#337ab7',
-			borderWidth: 1.5,
-			data: [16, 25, 10, 25, 10, 30, 14, 23, 14, 29],
-			backgroundColor: 'transparent'
-		}]
-	},
-	options: {
-		scales: {
-			yAxes: [{
-				gridLines: {
-					drawBorder: false
-				},
-				ticks: {
-					stepSize: 12
-				}
-			}],
-			xAxes: [{
-				gridLines: {
-					display: false,
-				},
-			}],
 		}
 	}
 })
