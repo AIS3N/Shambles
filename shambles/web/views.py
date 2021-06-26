@@ -16,6 +16,31 @@ import shutil
 import tensorflow as tf
 import moviepy.editor as mpe
 
+def muteSeq(clip, times):
+    print("mute function")
+    print(times)
+    begin = 0
+    end = clip.duration 
+    #final_clip = mpe.concatenate([clip.subclip(start,start+1) for start in times])
+    #return final_clip
+    for t in times:
+       clip = clip.subfx(lambda c:c.volumex(0.2) , t, t + 0.1)
+    return clip
+
+def getTimes(clip):
+    times = []
+    seconds = 0
+    for frames in clip.iter_frames():
+        random_bit2 = random.getrandbits(1)
+        random_boolean2 = bool(random_bit2)
+        if random_boolean2:
+            print("get time")
+            times.append(seconds)
+        else:
+            print("dont get time")
+        seconds += 0.03
+    return times
+
 
 def index(request):
     random_bit = random.getrandbits(1)
@@ -53,22 +78,22 @@ def index(request):
             ok = tracker.init(frame, bbox)
 
             def blur(img):
-                print(img.shape)
-                print(img)
                 frame = img.copy()
                 ok, bbox = tracker.update(frame)
                 if ok:
                     blured = cv2.blur(frame,(int(frame.shape[0]*.05),int(frame.shape[0]*.05)))
-                    print(blured)
                     bluredroi = blured[int(bbox[1]):int(bbox[1]+bbox[3]), int(bbox[0]):int(bbox[0]+bbox[2])]
                     frame[int(bbox[1]):int(bbox[1]+bbox[3]), int(bbox[0]):int(bbox[0]+bbox[2])] = bluredroi
                 else:
                     print("Exit: Error")
+
                 return frame
 
             old_clip = mpe.VideoFileClip(request.FILES['file'].temporary_file_path())
             clip_edited = old_clip.fl_image(blur)
             ts = int(time.time())
+            print("times:")
+            clip_edited = muteSeq(clip_edited, getTimes(clip_edited))
             clip_edited.write_videofile('./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4')
             # while success:
             #     success, img = capture.read()
