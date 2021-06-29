@@ -47,7 +47,7 @@
 
   <div class="section" data-anchor="skills">
     <div class="content">
-      <form action="" method="post" enctype="multipart/form-data">
+      <form id="dragdropform" action="" method="post" enctype="multipart/form-data">
         {% csrf_token %}
         {{ form }}
         <p style="font-size: 25px;">Drag your files here or click in this area.</p>
@@ -69,8 +69,8 @@
                   {% endfor %}
                 </select>
                 <select name="select_process" class="form-control" id="exampleFormControlSelect2">
-                  <option value="cut">Découpage</option>
-                  <option value="blur">Floutage</option>
+                  <option value="mute">Retirer le son des séquences</option>
+                  <option value="no_mute">Laisser le son des séquences</option>
                 </select>
               </div>
               <div class="modal-footer">
@@ -196,9 +196,9 @@
             </th>
             <th scope="row">{{v.date}}</th>
             <th>
-              <a href="{{ v.path }}" download>
-                <input value="Download" class="btn btn-dark" type="button"></input>
-              </a>
+              <button type="button" class="btn btn-dark" data-toggle="modal" data-target="#newfilterModal">
+                Download
+              </button>
             </th>
             <th>
               <a href="{% url 'delete_video' v.id %}">
@@ -206,6 +206,44 @@
               </a>
             </th>
           </tbody>
+          
+            <!-- Modal -->
+            <div class="modal fade" id="newfilterModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <form action="{% url 'download' %}" method="POST">
+                  {% csrf_token %}
+                  <div class="modal-header">
+                    <h5 style="color: black;"class="modal-title">Entrez le nom d'un objet ou autre présent sur l'image</h5>
+                    <button style="width: unset; height: unset;" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span style="margin-top: unset;"aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                    {% for img in sample_unique %}
+                    <div class="modal-body">
+                      <div class="row">
+                          <div class="col-12">
+                            <input value="{{img}}" name="images_form" type="checkbox" id="id{{img}}">
+                            <label for='id{{img}}'>
+                              <img width=200 src="media/new_images/{{ img }}">
+                            </label>
+                            <input name="video_id" value="{{ v.id }}" type="hidden">
+                            <input name="filter_name" type="text" placeholder="Nom de l'objet">
+                          </div>
+                      
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                      <!-- <button type="button" class="btn btn-primary">Submit</button> -->
+                      <input style="opacity: 1; position: relative;"class="btn btn-success" type="submit" value="Submit">
+                    </div>
+                    {% endfor %}
+                  </form>
+                </div>
+              </div>
+            </div>
+          
         {% endfor %}
       </table>
 

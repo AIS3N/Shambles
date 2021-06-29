@@ -9,7 +9,7 @@ body{
     margin-left: -250px;
     width: 500px;
   }
-  form {
+  #dragdropform {
     border: 4px dashed #fff;
     height: 200px;
   }

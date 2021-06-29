@@ -15,14 +15,14 @@ from keras.applications.resnet50 import ResNet50
 import shutil
 import tensorflow as tf
 import moviepy.editor as mpe
+from django.http import HttpResponse, Http404
+from django.conf import settings
 
 def muteSeq(clip, times):
     print("mute function")
     print(times)
     begin = 0
     end = clip.duration 
-    #final_clip = mpe.concatenate([clip.subclip(start,start+1) for start in times])
-    #return final_clip
     for t in times:
        clip = clip.subfx(lambda c:c.volumex(0.2) , t, t + 0.1)
     return clip
@@ -41,6 +41,19 @@ def getTimes(clip):
         seconds += 0.03
     return times
 
+def download(request):
+    video = Video.objects.get(pk=request.POST.get('video_id'))
+    new_filter = ImageFilter(name=request.POST.get('filter_name'))
+    new_filter.save()
+    #file_path = os.path.join(settings.MEDIA_ROOT, "new_images" , path)
+    if os.path.exists(video.path):
+        with open(video.path, 'rb') as fh:
+            response = HttpResponse(fh.read(), content_type="application/vnd.ms-excel")
+            response['Content-Disposition'] = 'inline; filename=' + os.path.basename(video.title)
+            return response
+    raise Http404
+
+
 
 def index(request):
     random_bit = random.getrandbits(1)
@@ -49,14 +62,11 @@ def index(request):
     filters = ImageFilter.objects.all()
     images = os.listdir("./media/new_images")
     questions = ImageQuestion.objects.all()
-    print(questions)
     random_qst = random.choice(questions)
-    print(random_qst.title)
-    print(images)
     #images_filters = [elem for elem in images if elem.startswith(random_qst.image_filter.name)]
     images_filters = images
     sample = random.sample(images_filters, k=4)
-    print(sample)
+    sample_unique = random.sample(images_filters, k=1)
     model = ResNet50()
     if request.method == 'POST':
         form = UploadFileForm(request.POST, request.FILES)
@@ -68,13 +78,11 @@ def index(request):
             title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
             my_clip = mpe.VideoFileClip(request.FILES['file'].temporary_file_path())
-            print(capture)
             count = 0
             success = 1
             success, frame = capture.read()
             tracker = cv2.TrackerCSRT_create()
             bbox = (100*2, 100*2, 100*2, 100*2)
-            print("bbox defined")
             ok = tracker.init(frame, bbox)
 
             def blur(img):
@@ -92,8 +100,8 @@ def index(request):
             old_clip = mpe.VideoFileClip(request.FILES['file'].temporary_file_path())
             clip_edited = old_clip.fl_image(blur)
             ts = int(time.time())
-            print("times:")
-            clip_edited = muteSeq(clip_edited, getTimes(clip_edited))
+            if process == "mute":
+                clip_edited = muteSeq(clip_edited, getTimes(clip_edited))
             clip_edited.write_videofile('./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4')
             # while success:
             #     success, img = capture.read()
@@ -139,8 +147,6 @@ def index(request):
             # #os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited'))
             video = Video(title=title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', path='./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', tag=filter_name)
             video.save()
-        print('submit form')
-
 
     else:
         form = UploadFileForm()
@@ -148,6 +154,7 @@ def index(request):
         'form': form,
         'images': images,
         'sample': sample,
+        'sample_unique': sample_unique,
         'all_videos': all_videos,
         'qst': random_qst,
         'filters': filters,
