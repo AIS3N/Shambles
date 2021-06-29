@@ -211,7 +211,7 @@
             <div class="modal fade" id="newfilterModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
               <div class="modal-dialog" role="document">
                 <div class="modal-content">
-                  <form action="{% url 'download' %}" method="POST">
+                  <form class="filter_form" action="{% url 'download' %}" method="POST">
                   {% csrf_token %}
                   <div class="modal-header">
                     <h5 style="color: black;"class="modal-title">Entrez le nom d'un objet ou autre présent sur l'image</h5>
@@ -236,7 +236,7 @@
                     <div class="modal-footer">
                       <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                       <!-- <button type="button" class="btn btn-primary">Submit</button> -->
-                      <input style="opacity: 1; position: relative;"class="btn btn-success" type="submit" value="Submit">
+                      <input style="opacity: 1; position: relative;" class="btn btn-success submit_filter" type="submit">
                     </div>
                     {% endfor %}
                   </form>
@@ -295,6 +295,13 @@
 
   <script>
     $(document).ready(function(){
+
+      $('.filter_form').submit(function(e) {
+          console.log("test")
+          // Coding
+          $('#newfilterModal').modal('toggle'); //or  $('#IDModal').modal('hide');
+        });
+
       $('form input').change(function () {
         $('form p').text(this.files.length + " file(s) selected");
       });
