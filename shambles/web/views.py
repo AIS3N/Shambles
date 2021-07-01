@@ -17,10 +17,9 @@ import tensorflow as tf
 import moviepy.editor as mpe
 from django.http import HttpResponse, Http404
 from django.conf import settings
+import xml.etree.cElementTree as ET
 
 def muteSeq(clip, times):
-    print("mute function")
-    print(times)
     begin = 0
     end = clip.duration 
     for t in times:
@@ -34,10 +33,7 @@ def getTimes(clip):
         random_bit2 = random.getrandbits(1)
         random_boolean2 = bool(random_bit2)
         if random_boolean2:
-            print("get time")
             times.append(seconds)
-        else:
-            print("dont get time")
         seconds += 0.03
     return times
 
@@ -53,6 +49,35 @@ def download(request):
             return response
     raise Http404
 
+def createXML(box):
+    print("create xml")
+    print(box)
+    annotation = ET.Element("annotation")
+    folder = ET.SubElement(annotation, "folder")
+
+    ET.SubElement(annotation, "filename").text = "filename.jpg"
+    ET.SubElement(annotation, "path").text = "filename.jpg"
+
+    size = ET.SubElement(annotation, "size")
+    ET.SubElement(size, "width").text = "300"
+    ET.SubElement(size, "height").text = "300"
+    ET.SubElement(size, "depth").text = "3"
+
+    object_ = ET.SubElement(annotation, "object")
+    ET.SubElement(object_, "name").text = "pistol"
+    ET.SubElement(object_, "pose").text = "Unspecified"
+    ET.SubElement(object_, "truncated").text = "0"
+    ET.SubElement(object_, "difficult").text = "0"
+    ET.SubElement(object_, "occluded").text = "0"
+
+    bndbox = ET.SubElement(object_, "bdnbox")
+    ET.SubElement(bndbox, "xmin").text = "0"
+    ET.SubElement(bndbox, "xmax").text = "0"
+    ET.SubElement(bndbox, "ymin").text = "0"
+    ET.SubElement(bndbox, "xmax").text = "0"
+
+    tree = ET.ElementTree(annotation)
+    tree.write("filename.xml")
 
 
 def index(request):
@@ -75,6 +100,9 @@ def index(request):
             filter_name = request.POST.get('select_filter')
             process = request.POST.get('select_process')
             list_valid_images = request.POST.getlist('images_form')
+            print(list_valid_images)
+            if not random_boolean:
+                createXML(request.POST.get('box'))
             title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
             my_clip = mpe.VideoFileClip(request.FILES['file'].temporary_file_path())

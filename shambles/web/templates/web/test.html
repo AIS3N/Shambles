@@ -2,8 +2,8 @@
 
 <script>
     var rectangle = [[0, 0], [0, 0], [0, 0] , [0, 0]];
-    var click = 0;
-    count = 0;
+    let click = 0;
+    let count = 0;
     var canvas = document.getElementById("puppyCanvas");
     var ctx = canvas.getContext("2d");
     var background = new Image();
@@ -15,7 +15,10 @@
     guessY = 0; //stores user's click on canvas
 
     function storeGuess(event) {
-        console.log(rectangle)
+        if (count == 4)
+            count = 0;
+        console.log(count)
+        console.log(rectangle[count])
         var x = event.offsetX;
         var y = event.offsetY;
         guessX = x;
@@ -48,6 +51,7 @@
                 console.log("Error : not a quadrilateral")
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 ctx.drawImage(background,0,0, 560, 560);
+                ctx.beginPath()
                 // var rectangle = [[0, 0], [0, 0], [0, 0] , [0, 0]];
                 // count, click = 0;
             }
@@ -83,12 +87,16 @@
             y[0] = tmp[0] - x[0];
             y[1] = tmp[1] - x[1];
             z = rectangle[i + 2 % 4]
+            console.log("aaa");
             if (i == 0)
                 res = z[0] * y[1] - z[1] * y[0] + y[0] * x[1] - y[1] * x[0];
             else {
-                res2 = z[0] * y[1] - z[1] * y[0] + y[0] * x[1] - y[1] * x[0];
-                if ((res2 > 0  && res < 0) || (res2 < 0 && res > 0))
-                    return false;
+                if (z != undefined && y != undefined && x != undefined) {
+                    res2 = z[0] * y[1] - z[1] * y[0] + y[0] * x[1] - y[1] * x[0];
+                    if ((res2 > 0  && res < 0) || (res2 < 0 && res > 0))
+                        return false;
+                } else
+                    return true;
             }
         }
         return true;
