@@ -19,6 +19,17 @@ from django.http import HttpResponse, Http404
 from django.conf import settings
 from lxml import etree as ET
 from .azure import Azure
+import matplotlib.pyplot as plt
+import tensorflow as tf
+from object_detection.utils import label_map_util
+from object_detection.utils import visualization_utils as viz_utils
+import glob
+
+MODEL_PATH = "/home/zmajev/TensorFlow/workspace/training/final_models/saved_model"
+
+#load trained model
+detect_fn = tf.saved_model.load(MODEL_PATH)
+
 
 def muteSeq(clip, times):
     begin = 0
@@ -50,24 +61,29 @@ def download(request):
             return response
     raise Http404
 
-def image_detection(img):
+def image_detection(image_np):
+    height, width, channels = image_np.shape
     input_tensor = tf.convert_to_tensor(image_np) #Numpy img
     input_tensor = input_tensor[tf.newaxis, ...]
     detections = detect_fn(input_tensor)
-    print(detections)
-    return detections
+    num_detections = int(detections.pop('num_detections'))
+    detections = {key: value[0, :num_detections].numpy()
+                   for key, value in detections.items()}
+    boxes = detections['detection_boxes']
+    box = tuple(boxes[0].tolist())
+    ymin, xmin, ymax, xmax = box
+    ymin = int(ymin*height)
+    ymax = int(ymax*height)
+    xmin = int(xmin*width)
+    xmax = int(xmax*width)
+    return (xmin, xmax, ymin, ymax)
 
 def createXML(box):
     box = box.split(",")
-    print("create xml")
-    print(box)
-    print(box[0])
     x = box[0:][::2]
     x = [int(item) for item in x]
     y = box[1:][::2]
     y = [int(item) for item in y]
-    print(x)
-    print(y)
     annotation = ET.Element("annotation")
     folder = ET.SubElement(annotation, "folder")
 
@@ -115,9 +131,8 @@ def index(request):
             filter_name = request.POST.get('select_filter')
             process = request.POST.get('select_process')
             list_valid_images = request.POST.getlist('images_form')
-            print(list_valid_images)
-            if not random_boolean:
-                createXML(request.POST.get('box'))
+            # if not random_boolean:
+            #     createXML(request.POST.get('box'))
             title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
             my_clip = mpe.VideoFileClip(request.FILES['file'].temporary_file_path())
@@ -129,12 +144,13 @@ def index(request):
             ok = tracker.init(frame, bbox)
 
             def blur(img):
+                xmin, xmax, ymin, ymax = image_detection(img)
                 frame = img.copy()
                 ok, bbox = tracker.update(frame)
                 if ok:
                     blured = cv2.blur(frame,(int(frame.shape[0]*.05),int(frame.shape[0]*.05)))
-                    bluredroi = blured[int(bbox[1]):int(bbox[1]+bbox[3]), int(bbox[0]):int(bbox[0]+bbox[2])]
-                    frame[int(bbox[1]):int(bbox[1]+bbox[3]), int(bbox[0]):int(bbox[0]+bbox[2])] = bluredroi
+                    bluredroi = blured[ymin:ymax, xmin:xmax]
+                    frame[ymin:ymax, xmin:xmax] = bluredroi
                 else:
                     print("Exit: Error")
 
