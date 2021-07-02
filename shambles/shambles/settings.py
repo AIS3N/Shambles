@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'web',
     'dashboard',
     'django.contrib.admin',
+    'django_crontab',
 ]
 
 MIDDLEWARE = [
@@ -134,3 +135,10 @@ STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 MEDIA_ROOT= os.path.join(BASE_DIR, 'media/')
 MEDIA_URL= "/media/"
+
+
+## CRON JOBS
+
+CRONJOBS = [
+    ('*/5 * * * *', 'web.cron.update_model')
+]

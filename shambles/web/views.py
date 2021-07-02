@@ -17,7 +17,8 @@ import tensorflow as tf
 import moviepy.editor as mpe
 from django.http import HttpResponse, Http404
 from django.conf import settings
-import xml.etree.cElementTree as ET
+from lxml import etree as ET
+from .azure import Azure
 
 def muteSeq(clip, times):
     begin = 0
@@ -49,9 +50,24 @@ def download(request):
             return response
     raise Http404
 
+def image_detection(img):
+    input_tensor = tf.convert_to_tensor(image_np) #Numpy img
+    input_tensor = input_tensor[tf.newaxis, ...]
+    detections = detect_fn(input_tensor)
+    print(detections)
+    return detections
+
 def createXML(box):
+    box = box.split(",")
     print("create xml")
     print(box)
+    print(box[0])
+    x = box[0:][::2]
+    x = [int(item) for item in x]
+    y = box[1:][::2]
+    y = [int(item) for item in y]
+    print(x)
+    print(y)
     annotation = ET.Element("annotation")
     folder = ET.SubElement(annotation, "folder")
 
@@ -71,27 +87,26 @@ def createXML(box):
     ET.SubElement(object_, "occluded").text = "0"
 
     bndbox = ET.SubElement(object_, "bdnbox")
-    ET.SubElement(bndbox, "xmin").text = "0"
-    ET.SubElement(bndbox, "xmax").text = "0"
-    ET.SubElement(bndbox, "ymin").text = "0"
-    ET.SubElement(bndbox, "xmax").text = "0"
+    ET.SubElement(bndbox, "xmin").text = str(min(x))
+    ET.SubElement(bndbox, "xmax").text = str(max(x))
+    ET.SubElement(bndbox, "ymin").text = str(min(y))
+    ET.SubElement(bndbox, "xmax").text = str(max(y))
 
     tree = ET.ElementTree(annotation)
-    tree.write("filename.xml")
+    tree.write("filename.xml", pretty_print=True)
 
 
 def index(request):
+    azure = Azure()
+    sample = random.sample(azure.get_raw_images(), k=4)
+    sample_unique = random.sample(azure.get_label_images(), k=1)
     random_bit = random.getrandbits(1)
     random_boolean = bool(random_bit)
     all_videos = Video.objects.all()
     filters = ImageFilter.objects.all()
-    images = os.listdir("./media/new_images")
     questions = ImageQuestion.objects.all()
     random_qst = random.choice(questions)
     #images_filters = [elem for elem in images if elem.startswith(random_qst.image_filter.name)]
-    images_filters = images
-    sample = random.sample(images_filters, k=4)
-    sample_unique = random.sample(images_filters, k=1)
     model = ResNet50()
     if request.method == 'POST':
         form = UploadFileForm(request.POST, request.FILES)
@@ -180,7 +195,6 @@ def index(request):
         form = UploadFileForm()
     context = {
         'form': form,
-        'images': images,
         'sample': sample,
         'sample_unique': sample_unique,
         'all_videos': all_videos,

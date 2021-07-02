@@ -103,7 +103,7 @@
                     <div class="col-6">
                       <input value="{{img}}" name="images_form" type="checkbox" id="id{{img}}">
                       <label for='id{{img}}'>
-                        <img class="img_form" width=200 src="media/new_images/{{ img }}">
+                        <img class="img_form" width=200 src="{{ img }}">
                       </label>
                     </div>
                   {% endfor %}
@@ -318,7 +318,7 @@
      var canvas = document.getElementById("puppyCanvas");
      var ctx = canvas.getContext("2d");
      var background = new Image();
-     background.src = "https://image.shutterstock.com/image-photo/hand-holding-gun-on-white-260nw-232648147.jpg";
+     background.src = "{{ sample_unique|first }}";
      background.onload = function(){
      ctx.drawImage(background,0,0, 300, 300);   
      }
