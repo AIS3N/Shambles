@@ -1,27 +1,71 @@
 from azure.storage.blob import BlobServiceClient, ContainerClient
 
 class Azure:
+    #Authentification
     connect_str = "DefaultEndpointsProtocol=https;AccountName=shambles5881285788;AccountKey=f/0K/nk4RLP8BK8UbecKfmHVRkM1VkmBdSezLrBT1yve7m/6ItZZoc/caESk8dPgnz3l+bJ/9ZbkSMJo/o7zeQ==;EndpointSuffix=core.windows.net"
-    blob_service_client = BlobServiceClient.from_connection_string(connect_str)
-    container = ContainerClient.from_connection_string(conn_str=connect_str, container_name="azureml-blobstore-2891f0f9-cc7a-4a99-8ca2-d4f52200265d")
+    container_name = "azureml-blobstore-2891f0f9-cc7a-4a99-8ca2-d4f52200265d"
+    container = ContainerClient.from_connection_string(conn_str=connect_str, container_name=container_name)
+    
+    #containers 
+    raw_path = "raw/"
+    labeled_path = "labeled/"
+    annoted_path = "annotated/"
 
+    # Function to return raw images from azure
     def get_raw_images(self):
-        raw_url_list = []
-        blob_list = self.container.list_blobs(name_starts_with="UI/07-01-2021_024423_UTC/")
+        raw_list = []
+        blob_list = self.container.list_blobs(name_starts_with=self.raw_path)
         for blob in blob_list:
-            raw_url_list.append("https://shambles5881285788.blob.core.windows.net/azureml-blobstore-2891f0f9-cc7a-4a99-8ca2-d4f52200265d/" + blob.name)
-        return raw_url_list
+            blob_url = self.container.get_blob_client(blob=blob).url
+            obj = {
+                'name': blob.name,
+                'url': blob_url
+            }
+            raw_list.append(obj)
+        return raw_list
 
+    # Function to return labelled images from azure
     def get_label_images(self):
-        labeled_url_list = []
-        blob_list = self.container.list_blobs(name_starts_with="UI/07-01-2021_025203_UTC/")
+        labeled_list = []
+        blob_list = self.container.list_blobs(name_starts_with=self.labeled_path)
         for blob in blob_list:
-            labeled_url_list.append("https://shambles5881285788.blob.core.windows.net/azureml-blobstore-2891f0f9-cc7a-4a99-8ca2-d4f52200265d/" + blob.name)
-        return labeled_url_list
+            blob_url = self.container.get_blob_client(blob=blob).url
+            obj = {
+                'name': blob.name,
+                'url': blob_url
+            }
+            labeled_list.append(obj)
+        return labeled_list
 
+    # Function to return labelled and annoted images from azure
     def get_annoted_images(self):
-        annoted_url_list = []
-        blob_list = self.container.list_blobs(name_starts_with="UI/07-01-2021_025815_UTC/")
+        annoted_list = []
+        blob_list = self.container.list_blobs(name_starts_with=self.annoted_path)
         for blob in blob_list:
-            annoted_url_list.append("https://shambles5881285788.blob.core.windows.net/azureml-blobstore-2891f0f9-cc7a-4a99-8ca2-d4f52200265d/" + blob.name)
-        return annoted_url_list
+            blob_url = self.container.get_blob_client(blob=blob).url
+            obj = {
+                'name': blob.name,
+                'url': blob_url
+            }
+            annoted_list.append(obj)
+        return annoted_list
+
+    # Send image to label container
+    def add_to_raw(self, img_url, img_name):
+        print("ulpoad")
+        self.container.upload_blob(name=self.raw_path+img_name, data=img_url)
+
+    # Send image to label container
+    def add_to_label(self, blob_name):
+        print("add tot label")
+        print(blob_name)
+        blob_url = self.container.get_blob_client(blob=blob_name).url
+        print("blob url"+blob_url)
+        self.container.upload_blob(name=blob_name.replace(self.raw_path, self.labeled_path), data=blob_url)
+        self.container.delete_blob(blob_name)
+    
+    # Send image to label container
+    def add_to_annoted(self, blob_name):
+        blob_url = self.container.get_blob_client(blob=blob_name).url
+        container.upload_blob(name=blob_name.replace(self.labeled_path, self.annoted_path), data=blob_url)
+        container.delete_blob(blob_name)

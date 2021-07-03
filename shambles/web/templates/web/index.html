@@ -101,9 +101,9 @@
                 <div class="row">
                   {% for img in sample %}
                     <div class="col-6">
-                      <input value="{{img}}" name="images_form" type="checkbox" id="id{{img}}">
-                      <label for='id{{img}}'>
-                        <img class="img_form" width=200 src="{{ img }}">
+                      <input value="{{ img.name }}" name="images_form" type="checkbox" id="id{{ img.name }}">
+                      <label for='id{{ img.name }}'>
+                        <img class="img_form" width=200 src="{{ img.url }}">
                       </label>
                     </div>
                   {% endfor %}
@@ -226,7 +226,7 @@
                           <div class="col-12">
                             <input value="{{img}}" name="images_form" type="checkbox" id="id{{img}}">
                             <label for='id{{img}}'>
-                              <img width=200 src="media/new_images/{{ img }}">
+                              <img width=200 src="{{ img.url }}">
                             </label>
                             <input name="video_id" value="{{ v.id }}" type="hidden">
                             <input name="filter_name" type="text" placeholder="Nom de l'objet">
@@ -318,7 +318,7 @@
      var canvas = document.getElementById("puppyCanvas");
      var ctx = canvas.getContext("2d");
      var background = new Image();
-     background.src = "{{ sample_unique|first }}";
+     background.src = "{{ sample_unique.url }}";
      background.onload = function(){
      ctx.drawImage(background,0,0, 300, 300);   
      }

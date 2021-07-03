@@ -76,6 +76,10 @@ def image_detection(image_np):
     ymax = int(ymax*height)
     xmin = int(xmin*width)
     xmax = int(xmax*width)
+    print(xmin)
+    print(xmax)
+    print(ymin)
+    print(ymax)
     return (xmin, xmax, ymin, ymax)
 
 def createXML(box):
@@ -111,6 +115,14 @@ def createXML(box):
     tree = ET.ElementTree(annotation)
     tree.write("filename.xml", pretty_print=True)
 
+def get_images_from_video(image, type_name):
+    azure = Azure()
+    nbr = random.randint(1, 8)
+    if nbr == 1:
+        ts = int(time.time())
+        cv2.imwrite('./media/new_images/'+type_name+'_'+str(ts)+'.jpg', image)
+        azure.add_to_raw('./media/new_images/'+type_name+'_'+str(ts)+'.jpg', type_name+'_'+str(ts)+'.jpg')
+
 
 def index(request):
     azure = Azure()
@@ -130,7 +142,15 @@ def index(request):
             frames = []
             filter_name = request.POST.get('select_filter')
             process = request.POST.get('select_process')
-            list_valid_images = request.POST.getlist('images_form')
+
+            if random_boolean:
+                # Send Labelled images to Azure
+                list_valid_images = request.POST.getlist('images_form')
+                print(list_valid_images)
+                for img in list_valid_images:
+                    print("add to label")
+                    print(img)
+                    azure.add_to_label(img)
             # if not random_boolean:
             #     createXML(request.POST.get('box'))
             title = request.FILES['file'].name
@@ -144,6 +164,7 @@ def index(request):
             ok = tracker.init(frame, bbox)
 
             def blur(img):
+                get_images_from_video(img, "gun")
                 xmin, xmax, ymin, ymax = image_detection(img)
                 frame = img.copy()
                 ok, bbox = tracker.update(frame)
@@ -162,48 +183,6 @@ def index(request):
             if process == "mute":
                 clip_edited = muteSeq(clip_edited, getTimes(clip_edited))
             clip_edited.write_videofile('./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4')
-            # while success:
-            #     success, img = capture.read()
-            #     if img is not None:
-            #         get_images_from_video(img, filter_name)
-            #         if filter_name == 'spider' and check_spider(model, img):
-            #             if process == "blur":
-            #                 bbox = (34, 235, 167, 350)
-            #                 img[34:235, 167:350] = cv2.GaussianBlur(img[34:235, 167:350], (13, 13))
-            #                 frames.append(img)
-            #             print('--------------------')
-            #             print("check : "+str(count))
-            #             print("spider found")
-            #             print('--------------------')
-            #         elif filter_name == 'guns' and check_spider(model, img):
-            #             if process == "blur":
-            #                 img[34:235, 167:350] = cv2.GaussianBlur(img[34:235, 167:350], (13, 13), cv2.BORDER_DEFAULT)
-            #                 frames.append(img)
-            #             print('--------------------')
-            #             print("check : "+str(count))
-            #             print("gun found")
-            #             print('--------------------')
-            #         else:
-            #             img[34:235, 167:350] = cv2.GaussianBlur(img[34:235, 167:350], (13, 13), cv2.BORDER_DEFAULT)
-            #             frames.append(img)
-            #     # cv2.imwrite("frame%d.jpg" % count, img)
-            #     count += 1
-            #     if img is not None:
-            #         height, width, layers = img.shape
-            #         size = (width,height)
-            
-            # print(size)
-            # #fourcc = cv2.VideoWriter_fourcc(*'MP4V')
-            # out = cv2.VideoWriter('./media/test.avi', 0, 30, size)
-            # for i in range(len(frames)):
-            #     out.write(frames[i])
-            # out.release()
-            # edited_clip = mpe.VideoFileClip('./media/test.avi')
-            # #final_clip = edited_clip.set_audio(my_clip.audio)
-            # final_clip = edited_clip
-            # ts = int(time.time())
-            # final_clip.write_videofile('./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4')
-            # #os.popen("ffmpeg -i '{input}' -ac 2 -b:v 2000k -c:a aac -c:v libx264 -b:a 160k -vprofile high -bf 0 -strict experimental -f mp4 '{output}.mp4'".format(input = './media/test.avi', output = './media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited'))
             video = Video(title=title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', path='./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', tag=filter_name)
             video.save()
 
@@ -212,7 +191,7 @@ def index(request):
     context = {
         'form': form,
         'sample': sample,
-        'sample_unique': sample_unique,
+        'sample_unique': sample_unique[0],
         'all_videos': all_videos,
         'qst': random_qst,
         'filters': filters,
