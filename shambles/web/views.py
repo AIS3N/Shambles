@@ -11,7 +11,6 @@ import time
 import random
 import argparse
 from .functions import *
-from keras.applications.resnet50 import ResNet50
 import shutil
 import tensorflow as tf
 import moviepy.editor as mpe
@@ -32,6 +31,7 @@ MODEL_PATH = "/home/zmajev/TensorFlow/workspace/training/final_models/saved_mode
 detect_fn = tf.saved_model.load(MODEL_PATH)
 
 
+# mute Sound of clip
 def muteSeq(clip, times):
     begin = 0
     end = clip.duration 
@@ -50,15 +50,16 @@ def getTimes(clip):
         seconds += 0.03
     return times
 
+# Downlaod a video
 def download(request):
     video = Video.objects.get(pk=request.POST.get('video_id'))
     new_filter = ImageFilter(name=request.POST.get('filter_name'))
     new_filter.save()
-    #file_path = os.path.join(settings.MEDIA_ROOT, "new_images" , path)
     if os.path.exists(video.path):
         with open(video.path, 'rb') as fh:
             response = HttpResponse(fh.read(), content_type="application/vnd.ms-excel")
             response['Content-Disposition'] = 'inline; filename=' + os.path.basename(video.title)
+            # Update stats
             if StatsShambles.objects.all().count() != 0:
                 stats = StatsShambles.objects.latest('date')
                 stats.downloads = stats.downloads + 1
@@ -66,6 +67,7 @@ def download(request):
             return response
     raise Http404
 
+# Get Boundix Box of object
 def image_detection(image_np):
     height, width, channels = image_np.shape
     input_tensor = tf.convert_to_tensor(image_np) #Numpy img
@@ -81,28 +83,28 @@ def image_detection(image_np):
     ymax = int(ymax*height)
     xmin = int(xmin*width)
     xmax = int(xmax*width)
-    print(xmin)
-    print(xmax)
-    print(ymin)
-    print(ymax)
     return (xmin, xmax, ymin, ymax)
 
+# Create Xml with boundind box from user input
 def createXML(box, blob_name):
     azure = Azure()
+
+    # Get box coordinates 
     box = box.split(",")
     x = box[0:][::2]
     x = [int(item) for item in x]
     y = box[1:][::2]
     y = [int(item) for item in y]
+
     annotation = ET.Element("annotation")
     folder = ET.SubElement(annotation, "folder")
 
-    ET.SubElement(annotation, "filename").text = "filename.jpg"
-    ET.SubElement(annotation, "path").text = "filename.jpg"
+    ET.SubElement(annotation, "filename").text = blob_name
+    ET.SubElement(annotation, "path").text = blob_name
 
     size = ET.SubElement(annotation, "size")
-    ET.SubElement(size, "width").text = "300"
-    ET.SubElement(size, "height").text = "300"
+    ET.SubElement(size, "width").text = "416"
+    ET.SubElement(size, "height").text = "416"
     ET.SubElement(size, "depth").text = "3"
 
     object_ = ET.SubElement(annotation, "object")
@@ -121,9 +123,11 @@ def createXML(box, blob_name):
     tree = ET.ElementTree(annotation)
     img_name = blob_name.split("/")
     img_name = img_name[-1]
-    tree.write("./media/xml/"+img_name, pretty_print=True)
-    azure.add_to_annoted("./media/xml/"+img_name, blob_name)
+    img_name = img_name.split('.')[0]
+    tree.write("./media/xml/"+img_name+".xml", pretty_print=True)
+    azure.add_to_annoted("./media/xml/"+img_name+".xml", blob_name)
 
+# Get randoms images from video and send it to Azure
 def get_images_from_video(image, type_name):
     azure = Azure()
     nbr = random.randint(1, 8)
@@ -134,9 +138,11 @@ def get_images_from_video(image, type_name):
 
 
 def index(request):
+    # Get Data from Azure
     azure = Azure()
     sample = random.sample(azure.get_raw_images(), k=4)
     sample_unique = random.sample(azure.get_label_images(), k=1)
+
     random_bit = random.getrandbits(1)
     random_boolean = bool(random_bit)
     all_videos = Video.objects.all()
@@ -144,11 +150,10 @@ def index(request):
     questions = ImageQuestion.objects.all()
     random_qst = random.choice(questions)
     #images_filters = [elem for elem in images if elem.startswith(random_qst.image_filter.name)]
-    model = ResNet50()
     if request.method == 'POST':
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
-            frames = []
+            # Get Filter to apply and the way to apply
             filter_name = request.POST.get('select_filter')
             process = request.POST.get('select_process')
 
@@ -158,17 +163,20 @@ def index(request):
                 for img in list_valid_images:
                     azure.add_to_label(img)
             else:
+                # Send Xml (annotations) of image to Azure
                 createXML(request.POST.get('box'), request.POST.get('box_image'))
+            
+            # Get video uploaded by user
             title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
             my_clip = mpe.VideoFileClip(request.FILES['file'].temporary_file_path())
             count = 0
-            success = 1
             success, frame = capture.read()
             tracker = cv2.TrackerCSRT_create()
             bbox = (100*2, 100*2, 100*2, 100*2)
             ok = tracker.init(frame, bbox)
 
+            # Blur single frame of video
             def blur(img):
                 xmin, xmax, ymin, ymax = image_detection(img)
                 frame = img.copy()
@@ -184,12 +192,19 @@ def index(request):
                 return frame
 
             old_clip = mpe.VideoFileClip(request.FILES['file'].temporary_file_path())
+            # Apply blur function to each frame
             clip_edited = old_clip.fl_image(blur)
             ts = int(time.time())
+
+            # Mute sequences option
             if process == "mute":
                 clip_edited = muteSeq(clip_edited, getTimes(clip_edited))
+            
+            # Create new edited video
             clip_edited.write_videofile('./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4')
             video = Video(title=title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', path='./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', tag=filter_name)
+            
+            # Updates Stats
             if StatsShambles.objects.all().count() == 0:
                 StatsShambles(download=0, upload=1).save()
             else:
@@ -210,6 +225,7 @@ def index(request):
         'random_boolean': random_boolean
     }
     return render(request, 'web/index.html', context)
+
 
 def delete_video(request, video_id):
     Video.objects.get(pk=video_id).delete()

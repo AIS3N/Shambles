@@ -1,6 +1,7 @@
 from .models import StatsDataset, StatsModel, StatsShambles
 from web.azure import Azure
 
+# Get Latest Stats of Data from Azure
 def get_stats():
     azure = Azure()
     raw_images = azure.get_raw_images()

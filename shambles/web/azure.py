@@ -64,8 +64,9 @@ class Azure:
     
     # Send image to label container
     def add_to_annoted(self, xml_path, blob_name):
+        xml_name = xml_path.split("/")[-1]
         blob_url = self.container.get_blob_client(blob=blob_name).url
         blob = self.container.get_blob_client(blob=blob_name.replace(self.labeled_path, self.annoted_path))
         blob.upload_blob_from_url(blob_url)
-        self.container.upload_blob(name=self.annoted_path+blob_name, data=open(xml_path, 'rb').read())
+        self.container.upload_blob(name=self.annoted_path+xml_name, data=open(xml_path, 'rb').read())
         self.container.delete_blob(blob_name)

@@ -1,0 +1,23 @@
+<annotation>
+  <folder/>
+  <filename>filename.jpg</filename>
+  <path>filename.jpg</path>
+  <size>
+    <width>300</width>
+    <height>300</height>
+    <depth>3</depth>
+  </size>
+  <object>
+    <name>pistol</name>
+    <pose>Unspecified</pose>
+    <truncated>0</truncated>
+    <difficult>0</difficult>
+    <occluded>0</occluded>
+    <bdnbox>
+      <xmin>152</xmin>
+      <xmax>276</xmax>
+      <ymin>37</ymin>
+      <xmax>134</xmax>
+    </bdnbox>
+  </object>
+</annotation>
