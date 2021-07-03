@@ -88,6 +88,7 @@ def image_detection(image_np):
     return (xmin, xmax, ymin, ymax)
 
 def createXML(box, blob_name):
+    azure = Azure()
     box = box.split(",")
     x = box[0:][::2]
     x = [int(item) for item in x]
@@ -118,7 +119,10 @@ def createXML(box, blob_name):
     ET.SubElement(bndbox, "xmax").text = str(max(y))
 
     tree = ET.ElementTree(annotation)
-    tree.write("filename.xml", pretty_print=True)
+    img_name = blob_name.split("/")
+    img_name = img_name[-1]
+    tree.write("./media/xml/"+img_name, pretty_print=True)
+    azure.add_to_annoted("./media/xml/"+img_name, blob_name)
 
 def get_images_from_video(image, type_name):
     azure = Azure()
