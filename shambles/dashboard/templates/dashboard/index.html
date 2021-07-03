@@ -518,8 +518,8 @@ body {
               <i class="uil-envelope-shield fs-2 text-center bg-primary rounded-circle"></i>
               <div class="ms-3">
                 <div class="d-flex align-items-center">
-                  <h3 class="mb-0">1,245</h3> <span class="d-block ms-2">Images brutes</span>
-                </div>
+                  <h3 class="mb-0">{{ last_stats.raw_images }}</h3> <span class="d-block ms-2">Images brutes</span>
+				</div>
                 <p class="fs-normal mb-0">Images extraites de vidéos aléatoirement</p>
               </div>
             </div>
@@ -529,7 +529,7 @@ body {
               <i class="uil-file fs-2 text-center bg-danger rounded-circle"></i>
               <div class="ms-3">
                 <div class="d-flex align-items-center">
-                  <h3 class="mb-0">34</h3> <span class="d-block ms-2">Images labelisées</span>
+                  <h3 class="mb-0">{{ last_stats.label_images }}</h3> <span class="d-block ms-2">Images labelisées</span>
                 </div>
                 <p class="fs-normal mb-0">Images labelisées par les utilisateurs (Ex: Gun)</p>
               </div>
@@ -540,7 +540,7 @@ body {
               <i class="uil-users-alt fs-2 text-center bg-success rounded-circle"></i>
               <div class="ms-3">
                 <div class="d-flex align-items-center">
-                  <h3 class="mb-0">5,245</h3> <span class="d-block ms-2">Images labelisées et annotées</span>
+                  <h3 class="mb-0">{{ last_stats.annoted_images }}</h3> <span class="d-block ms-2">Images labelisées et annotées</span>
                 </div>
                 <p class="fs-normal mb-0">Images labelisées et annotées par les utilisateurs (Ex: Gun, [Coordonées de l'objet])</p>
               </div>
