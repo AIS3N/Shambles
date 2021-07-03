@@ -11,8 +11,8 @@ def index(request):
     # annoted_images = azure.get_annoted_images()
     # StatsDataset(raw_images=len(raw_images), label_images=len(label_images), annoted_images=len(annoted_images)).save()
     stats = StatsDataset.objects.all()
-    last_stats = StatsDataset.objects.earliest('date')
-    last_stats_shambles = StatsShambles.objects.earliest('date')
+    last_stats = StatsDataset.objects.latest('date')
+    last_stats_shambles = StatsShambles.objects.latest('date')
     context = {
         "stats": stats,
         "last_stats": last_stats,
