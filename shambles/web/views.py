@@ -87,7 +87,7 @@ def image_detection(image_np):
     print(ymax)
     return (xmin, xmax, ymin, ymax)
 
-def createXML(box):
+def createXML(box, blob_name):
     box = box.split(",")
     x = box[0:][::2]
     x = [int(item) for item in x]
@@ -151,13 +151,10 @@ def index(request):
             if random_boolean:
                 # Send Labelled images to Azure
                 list_valid_images = request.POST.getlist('images_form')
-                print(list_valid_images)
                 for img in list_valid_images:
-                    print("add to label")
-                    print(img)
                     azure.add_to_label(img)
-            # if not random_boolean:
-            #     createXML(request.POST.get('box'))
+            else:
+                createXML(request.POST.get('box'), request.POST.get('box_image'))
             title = request.FILES['file'].name
             capture = cv2.VideoCapture(request.FILES['file'].temporary_file_path())
             my_clip = mpe.VideoFileClip(request.FILES['file'].temporary_file_path())
