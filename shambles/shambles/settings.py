@@ -140,5 +140,6 @@ MEDIA_URL= "/media/"
 ## CRON JOBS
 
 CRONJOBS = [
-    ('*/5 * * * *', 'web.cron.update_model')
+    ('0 0 * * 0', 'web.cron.update_model'),
+    ('0 0 * * 0', 'dashboard.cron.get_stats')
 ]

@@ -16,3 +16,4 @@ class StatsModel(models.Model):
 class StatsShambles(models.Model):
     downloads = models.IntegerField()
     uploads = models.IntegerField()
+    date = models.DateField(auto_now=True)

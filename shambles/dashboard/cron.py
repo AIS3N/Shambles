@@ -6,5 +6,5 @@ def get_stats():
     raw_images = azure.get_raw_images()
     label_images = azure.get_label_images()
     annoted_images = azure.get_annoted_images()
-    StatsDataset(raw_images=raw_images.count(), label_images=label_images.count(), annoted_images=annoted_images.count())
-    
+    StatsDataset(raw_images=len(raw_images), label_images=len(label_images), annoted_images=len(annoted_images)).save()
+  

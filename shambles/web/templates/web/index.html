@@ -220,13 +220,12 @@
                       <span style="margin-top: unset;"aria-hidden="true">&times;</span>
                     </button>
                   </div>
-                    {% for img in sample_unique %}
                     <div class="modal-body">
                       <div class="row">
                           <div class="col-12">
                             <input value="{{img}}" name="images_form" type="checkbox" id="id{{img}}">
                             <label for='id{{img}}'>
-                              <img width=200 src="{{ img.url }}">
+                              <img width=200 src="{{ sample_unique.url }}">
                             </label>
                             <input name="video_id" value="{{ v.id }}" type="hidden">
                             <input name="filter_name" type="text" placeholder="Nom de l'objet">
@@ -239,7 +238,6 @@
                       <!-- <button type="button" class="btn btn-primary">Submit</button> -->
                       <input style="opacity: 1; position: relative;" class="btn btn-success submit_filter" type="submit">
                     </div>
-                    {% endfor %}
                   </form>
                 </div>
               </div>

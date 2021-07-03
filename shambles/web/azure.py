@@ -1,4 +1,5 @@
 from azure.storage.blob import BlobServiceClient, ContainerClient
+import cv2
 
 class Azure:
     #Authentification
@@ -52,16 +53,14 @@ class Azure:
 
     # Send image to label container
     def add_to_raw(self, img_url, img_name):
-        print("ulpoad")
-        self.container.upload_blob(name=self.raw_path+img_name, data=img_url)
+        self.container.upload_blob(name=self.raw_path+img_name, data=open(img_url, 'rb').read())
 
     # Send image to label container
     def add_to_label(self, blob_name):
         print("add tot label")
-        print(blob_name)
         blob_url = self.container.get_blob_client(blob=blob_name).url
-        print("blob url"+blob_url)
-        self.container.upload_blob(name=blob_name.replace(self.raw_path, self.labeled_path), data=blob_url)
+        blob = self.container.get_blob_client(blob=blob_name.replace(self.raw_path, self.labeled_path))
+        blob.upload_blob_from_url(blob_url)
         self.container.delete_blob(blob_name)
     
     # Send image to label container

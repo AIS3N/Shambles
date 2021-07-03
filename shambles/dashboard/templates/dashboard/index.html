@@ -406,86 +406,30 @@ body {
     <ul class="categories list-unstyled">
       <li class="has-dropdown">
         <i class="uil-estate fa-fw"></i><a href="#"> Dashboard</a>
-        <ul class="sidebar-dropdown list-unstyled">
-          <li><a href="#">Lorem ipsum</a></li>
-          <li><a href="#">ipsum dolor</a></li>
-          <li><a href="#">dolor ipsum</a></li>
-          <li><a href="#">amet consectetur</a></li>
-          <li><a href="#">ipsum dolor sit</a></li>
-        </ul>
       </li>
       <li class="">
         <i class="uil-folder"></i><a href="#"> File manager</a>
       </li>
       <li class="has-dropdown">
         <i class="uil-calendar-alt"></i><a href="#"> Calender</a>
-        <ul class="sidebar-dropdown list-unstyled">
-          <li><a href="#">Lorem ipsum</a></li>
-          <li><a href="#">ipsum dolor</a></li>
-          <li><a href="#">dolor ipsum</a></li>
-          <li><a href="#">amet consectetur</a></li>
-          <li><a href="#">ipsum dolor sit</a></li>
-        </ul>
       </li>
       <li class="has-dropdown">
         <i class="uil-envelope-download fa-fw"></i><a href="#"> Mailbox</a>
-        <ul class="sidebar-dropdown list-unstyled">
-          <li><a href="#">Lorem ipsum</a></li>
-          <li><a href="#">ipsum dolor</a></li>
-          <li><a href="#">dolor ipsum</a></li>
-          <li><a href="#">amet consectetur</a></li>
-          <li><a href="#">ipsum dolor sit</a></li>
-        </ul>
       </li>
       <li class="has-dropdown">
         <i class="uil-shopping-cart-alt"></i><a href="#"> Ecommerce</a>
-        <ul class="sidebar-dropdown list-unstyled">
-          <li><a href="#">Lorem ipsum</a></li>
-          <li><a href="#">ipsum dolor</a></li>
-          <li><a href="#">dolor ipsum</a></li>
-          <li><a href="#">amet consectetur</a></li>
-          <li><a href="#">ipsum dolor sit</a></li>
-        </ul>
       </li>
       <li class="has-dropdown">
         <i class="uil-bag"></i><a href="#"> Projects</a>
-        <ul class="sidebar-dropdown list-unstyled">
-          <li><a href="#">Lorem ipsum</a></li>
-          <li><a href="#">ipsum dolor</a></li>
-          <li><a href="#">dolor ipsum</a></li>
-          <li><a href="#">amet consectetur</a></li>
-          <li><a href="#">ipsum dolor sit</a></li>
-        </ul>
       </li>
       <li class="">
         <i class="uil-setting"></i><a href="#"> Settings</a>
-        <ul class="sidebar-dropdown list-unstyled">
-          <li><a href="#">Lorem ipsum</a></li>
-          <li><a href="#">ipsum dolor</a></li>
-          <li><a href="#">dolor ipsum</a></li>
-          <li><a href="#">amet consectetur</a></li>
-          <li><a href="#">ipsum dolor sit</a></li>
-        </ul>
       </li>
       <li class="has-dropdown">
         <i class="uil-chart-pie-alt"></i><a href="#"> Components</a>
-        <ul class="sidebar-dropdown list-unstyled">
-          <li><a href="#">Lorem ipsum</a></li>
-          <li><a href="#">ipsum dolor</a></li>
-          <li><a href="#">dolor ipsum</a></li>
-          <li><a href="#">amet consectetur</a></li>
-          <li><a href="#">ipsum dolor sit</a></li>
-        </ul>
       </li>
       <li class="has-dropdown">
         <i class="uil-panel-add"></i><a href="#"> Charts</a>
-        <ul class="sidebar-dropdown list-unstyled">
-          <li><a href="#">Lorem ipsum</a></li>
-          <li><a href="#">ipsum dolor</a></li>
-          <li><a href="#">dolor ipsum</a></li>
-          <li><a href="#">amet consectetur</a></li>
-          <li><a href="#">ipsum dolor sit</a></li>
-        </ul>
       </li>
       <li class="">
         <i class="uil-map-marker"></i><a href="#"> Maps</a>
@@ -553,12 +497,12 @@ body {
   
       <section class="charts mt-4">
         <div class="row">
-          <div class="col-lg-6">
+          <!-- <div class="col-lg-6">
             <div class="chart-container rounded-2 p-3">
               <h3 class="fs-6 mb-3">Fiabilité de l'IA (en %)</h3>
               <canvas id="myChart"></canvas>
             </div>
-          </div>
+          </div> -->
           <div class="col-lg-6">
             <div class="chart-container rounded-2 p-3">
               <h3 class="fs-6 mb-3">Evolution de la data</h3>
@@ -573,14 +517,14 @@ body {
           <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
             <div class="box bg-primary p-3">
               <i class="uil-eye"></i>
-              <h3>5,154</h3>
+              <h3>{{ last_stats_shambles.uploads }}</h3>
               <p class="lead">Uploads</p>
             </div>
           </div>
           <div class="col-md-6 col-lg-3 mb-4 mb-lg-0">
             <div class="box bg-danger p-3">
               <i class="uil-user"></i>
-              <h3>245</h3>
+              <h3>{{ last_stats_shambles.downloads }}</h3>
               <p class="lead">Downloads</p>
             </div>
           </div>
@@ -706,58 +650,40 @@ Chart.defaults.global.responsive = true
 Chart.defaults.global.maintainAspectRatio = false
 
 // The bar chart
-var myChart = new Chart(document.getElementById('myChart'), {
-	type: 'bar',
-	data: {
-		labels: ["Janvier", "Février", "Mars", "Avril", 'Mai', 'Juin', 'Aout', 'Septembre'],
-		datasets: [{
-			label: "Gun",
-			data: [45, 25, 40, 20, 60, 20, 35, 25],
-			backgroundColor: "#0d6efd",
-			borderColor: 'transparent',
-			borderWidth: 2.5,
-			barPercentage: 0.4,
-		}]
-	},
-	options: {
-		scales: {
-			yAxes: [{
-				gridLines: {},
-				ticks: {
-					stepSize: 15,
-				},
-			}],
-			xAxes: [{
-				gridLines: {
-					display: false,
-				}
-			}]
-		}
-	}
-})
+var labels = []
+var raw_images = []
+var labeled_images = []
+var annoted_images = []
+{% for item in stats %}
+	labels.push("{{ item.date }}")
+	raw_images.push("{{ item.raw_images }}")
+	labeled_images.push("{{ item.labeled_images }}")
+	annoted_images.push("{{ item.annoted_images }}")
+{% endfor %}
+
 
 // The line chart
 var chart = new Chart(document.getElementById('myChart2'), {
 	type: 'line',
 	data: {
-		labels: ["Janvier", "Février", "Mars", "Avril", 'Mai', 'Juin', 'Aout', 'Septembre'],
+		labels: labels,
 		datasets: [{
 			label: "Images brutes",
-			data: [4, 20, 5, 20, 5, 25, 9, 18],
+			data: raw_images,
 			backgroundColor: 'transparent',
 			borderColor: '#0d6efd',
 			lineTension: .4,
 			borderWidth: 1.5,
 		}, {
 			label: "Images labelisées",
-			data: [11, 25, 10, 25, 10, 30, 14, 23],
+			data: labeled_images,
 			backgroundColor: 'transparent',
 			borderColor: '#dc3545',
 			lineTension: .4,
 			borderWidth: 1.5,
 		}, {
 			label: "Images annotées",
-			data: [16, 30, 16, 30, 16, 36, 21, 35],
+			data: annoted_images,
 			backgroundColor: 'transparent',
 			borderColor: '#f0ad4e',
 			lineTension: .4,

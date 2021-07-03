@@ -24,6 +24,7 @@ import tensorflow as tf
 from object_detection.utils import label_map_util
 from object_detection.utils import visualization_utils as viz_utils
 import glob
+from dashboard.models import StatsDataset, StatsModel, StatsShambles
 
 MODEL_PATH = "/home/zmajev/TensorFlow/workspace/training/final_models/saved_model"
 
@@ -58,6 +59,10 @@ def download(request):
         with open(video.path, 'rb') as fh:
             response = HttpResponse(fh.read(), content_type="application/vnd.ms-excel")
             response['Content-Disposition'] = 'inline; filename=' + os.path.basename(video.title)
+            if StatsShambles.objects.all().count() != 0:
+                stats = StatsShambles.objects.latest('date')
+                stats.downloads = stats.downloads + 1
+                stats.save()
             return response
     raise Http404
 
@@ -164,9 +169,9 @@ def index(request):
             ok = tracker.init(frame, bbox)
 
             def blur(img):
-                get_images_from_video(img, "gun")
                 xmin, xmax, ymin, ymax = image_detection(img)
                 frame = img.copy()
+                get_images_from_video(frame, "gun")
                 ok, bbox = tracker.update(frame)
                 if ok:
                     blured = cv2.blur(frame,(int(frame.shape[0]*.05),int(frame.shape[0]*.05)))
@@ -184,6 +189,12 @@ def index(request):
                 clip_edited = muteSeq(clip_edited, getTimes(clip_edited))
             clip_edited.write_videofile('./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4')
             video = Video(title=title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', path='./media/'+title.split(".")[0]+'_'+filter_name+'_'+process+str(ts)+'_edited.mp4', tag=filter_name)
+            if StatsShambles.objects.all().count() == 0:
+                StatsShambles(download=0, upload=1).save()
+            else:
+                stats = StatsShambles.objects.latest()
+                stats.uploads = stats.uploads + 1
+                stats.save()
             video.save()
 
     else:
